@@ -45,12 +45,12 @@ open a *Fix a translation* issue with the string's name. `{name}` and the other 
 | `answerDouble` | {side} doubles to {value}. Take it, or drop and lose {points}? | {side} double le videau à {value}. Accepter, ou refuser et perdre {points}? |
 | `beavered` | {side} beavers: the cube goes to {value}. | {side} : beaver, le videau passe à {value}. |
 | `answerBeaver` | {side} beavers to {value}. Take it, or drop and lose {points}? | {side} fait un beaver : le videau passe à {value}. Accepter, ou refuser et perdre {points}? |
-| `tookDouble` | {side} takes: the cube is {value}. | {side} : double accepté, le videau est à {value}. |
+| `tookDouble` | {side} takes: the cube is {value}. | {side} : doublement accepté, le videau est à {value}. |
 | `singleGame` | a single game | une partie simple |
 | `gammon` | a gammon | un gammon |
 | `backgammon` | a backgammon | un backgammon |
 | `wonBy` | {side} wins {kind}: {points}. | Gagnant : {side}, {kind}. {points}. |
-| `wonDrop` | {side} wins: the double was dropped. {points}. | Gagnant : {side}, le double a été refusé. {points}. |
+| `wonDrop` | {side} wins: the double was dropped. {points}. | Gagnant : {side}, le doublement a été refusé. {points}. |
 | `wonConcede` | {side} wins: the other side gave up. {points}. | Gagnant : {side}, l'adversaire a abandonné. {points}. |
 | `drawn` | The game is drawn. | La partie est nulle. |
 | `point` | {n} point | {n} point |
