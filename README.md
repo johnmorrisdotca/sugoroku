@@ -973,7 +973,7 @@ Please follow the [code of conduct](./CODE_OF_CONDUCT.md). A record or a positio
 
 See [CHANGELOG.md](./CHANGELOG.md).
 
-The latest release, 1.2.0, adds French to the board's words.
+The latest release, 1.2.1, corrects two French lines about the doubling cube.
 
 ## Licence
 

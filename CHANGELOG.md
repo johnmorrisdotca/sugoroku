@@ -6,6 +6,12 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+## [1.2.1] - 2026-12-06
+
+### Fixed
+
+- French wording from the French review: "double" in the cube lines now reads "doublement", since a double in French backgammon means two equal dice.
+
 ## [1.2.0] - 2026-12-06
 
 ### Added
