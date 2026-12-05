@@ -34,6 +34,7 @@ src/
 ├── draw.ts           the board as SVG text
 ├── draw-entry.ts     the "/draw" entry: everything that draws
 ├── strings.ts        the words, in English and Japanese
+├── strings-fr.data.ts the same words in French
 ├── sound.ts          the optional sounds
 ├── playStyle.ts      the style of the playable board
 ├── mount.ts          a board to play in any element: the game, the computer, events and the record

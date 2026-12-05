@@ -278,7 +278,9 @@ export class SugorokuPosition extends SugorokuFrame {
         label:
           this.getAttribute("label") ??
           this.#options.label ??
-          ((this.getAttribute("lang") ?? this.ownerDocument.documentElement.lang) === "ja" ? "双六の局面" : undefined),
+          ({ ja: "双六の局面", fr: "Position de backgammon" } as Record<string, string>)[
+            (this.getAttribute("lang") ?? this.ownerDocument.documentElement.lang).slice(0, 2)
+          ],
         style: this.#options.style ?? true,
       };
       const svg = new DOMParser().parseFromString(drawSugoroku(position, draw), "image/svg+xml").documentElement;

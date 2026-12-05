@@ -1,3 +1,5 @@
+import { FR } from "./strings-fr.data.ts";
+
 /**
  * THE WORDS A SUGOROKU BOARD SAYS, in English and Japanese: the buttons, the
  * line that says whose turn it is and what to do, and the result of a game.
@@ -15,9 +17,9 @@
  * console.log(value);
  * ```
  */
-export type SugorokuLanguage = "en" | "ja";
+export type SugorokuLanguage = "en" | "ja" | "fr";
 
-/** The native English and Japanese labels, announcements and interpolation templates.
+/** The native English, Japanese and French labels, announcements and interpolation templates.
  *
  * @example
  * ```ts
@@ -144,6 +146,7 @@ export const SUGOROKU_STRINGS: Record<SugorokuLanguage, Record<string, string>> 
     cubeHeld: "キューブ{value}（{side}）",
     dice: "サイコロ {dice}",
   },
+  fr: FR,
 };
 
 /** A line in a language with its `{name}`s filled in. A name left unfilled stays as written, so a missing value is visible.
@@ -168,10 +171,10 @@ export function sugorokuSay(
   return line.replace(/\{(\w+)\}/g, (whole, name: string) => (name in values ? String(values[name]) : whole));
 }
 
-/** The language an element or its page is in: its own `lang`, or the nearest above, and English unless that begins with `ja`.
+/** The language an element or its page is in: its own `lang`, or the nearest above, Japanese if that begins with `ja`, French if `fr`, and English otherwise.
  *
  * @param element - The host element whose inherited language is read; null selects the fallback.
- * @returns The language an element or its page is in: its own `lang`, or the nearest above, and English unless that begins with `ja`.
+ * @returns The language an element or its page is in: its own `lang`, or the nearest above, Japanese if that begins with `ja`, French if `fr`, and English otherwise.
  * @example
  * ```ts no-run
  * import { sugorokuLanguageOf } from "@johnmorrisdotca/sugoroku/play";
@@ -186,5 +189,6 @@ export function sugorokuLanguageOf(element: Element | null): SugorokuLanguage {
     element?.closest("[lang]")?.getAttribute("lang") ??
     element?.ownerDocument?.documentElement.getAttribute("lang") ??
     "en";
-  return tag.toLowerCase().startsWith("ja") ? "ja" : "en";
+  const lower = tag.toLowerCase();
+  return lower.startsWith("ja") ? "ja" : lower.startsWith("fr") ? "fr" : "en";
 }

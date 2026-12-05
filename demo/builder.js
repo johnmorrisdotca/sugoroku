@@ -70,7 +70,7 @@ const options = [
       names: { ...both("variant"), mount: "variant", draw: "variant" },
       control: "select",
       choiceLabels: Object.fromEntries(
-        ["en", "ja"].map((lang) => [
+        ["en", "ja", "fr"].map((lang) => [
           lang,
           Object.fromEntries(VARIANT_KEYS.map((key) => [key, SUGOROKU_STRINGS[lang][`variant_${key}`]])),
         ]),
@@ -259,7 +259,7 @@ const options = [
     "choice",
     ["Language", "Controls and spoken board descriptions."],
     ["読み上げる言語", "操作ボタンと盤面の読み上げに使います。"],
-    { choices: ["en", "ja"], names: { ...both("lang"), mount: "language" } },
+    { choices: ["en", "ja", "fr"], names: { ...both("lang"), mount: "language" } },
   ),
   option(
     "label",

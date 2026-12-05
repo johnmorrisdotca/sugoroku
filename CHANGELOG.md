@@ -6,6 +6,12 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-06
+
+### Added
+
+- French: the board's words (`SUGOROKU_STRINGS.fr`, in `src/strings-fr.data.ts`), chosen by `lang="fr"` (or any `fr-*` tag) on the board or the page, or `language: "fr"`; the position element's default label too. The builder and embed page offer French. Every French string is listed beside its English in `docs/strings-fr.md`, made and held by a test like `docs/strings-ja.md`.
+
 - The README opens with the package's thumbnail, and the demo carries it as its link preview (og:image) and publishes the card, a dark card and an icon on Pages at `thumbnail.png`, `thumbnail-dark.png` and `icon.png`.
 
 ## [1.1.1] - 2026-10-31

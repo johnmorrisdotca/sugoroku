@@ -15,6 +15,6 @@ else{
  try{const preset=PRESETS.find(p=>p.key===board.getAttribute("preset"));settingsFor(preset?.variant??board.getAttribute("variant")??"backgammon",preset?.rules??rules);for(const[name,value]of values)board.setAttribute(name,value);}catch{/* Ignore inconsistent rules. */}
  for(const name of["controls","drag","auto-end","sound"]){const value=bool(name);if(value!==null)board.setAttribute(name,value);}const delay=integer("computer-delay",0,10000);if(delay!==null)board.setAttribute("computer-delay",String(delay));const seed=query.get("seed");if(seed!==null&&/^[\p{L}\p{N} _.-]{1,100}$/u.test(seed))board.setAttribute("seed",seed);
 }
-const label=query.get("label");if(label!==null&&label.length<=200)board.setAttribute("label",label);if(query.get("lang")==="ja")document.documentElement.lang="ja";
+const label=query.get("label");if(label!==null&&label.length<=200)board.setAttribute("label",label);if(["ja","fr"].includes(query.get("lang")))document.documentElement.lang=query.get("lang");
 for(const type of["sugoroku-load","sugoroku-error","sugoroku-change","sugoroku-roll","sugoroku-move","sugoroku-turn","sugoroku-cube","sugoroku-end","sugoroku-need-dice"])board.addEventListener(type,event=>{if(parent!==window)parent.postMessage({type:event.type,detail:JSON.parse(JSON.stringify(event.detail))},"*");});document.body.append(board);
 </script></body></html>

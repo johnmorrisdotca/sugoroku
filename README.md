@@ -87,7 +87,7 @@ And in a page, a game to play against the computer, by touch and mouse, with not
 - **Drawn as SVG text**, in an entry of its own: five boards, four sets of checkers, and either way up for a phone.
 - **Played in any page** by touch and mouse (tap a checker then a point, or drag), as one function call (`mountSugoroku`) or one tag (`<sugoroku-board>`), with a match, a cube, undo and a record kept for you.
 - **Optional sounds**: short CC0 clips for a checker set down, a hit, the dice and the cube.
-- **English and Japanese** in the board's words and the demo.
+- **English, Japanese and French** in the board's words; English and Japanese in the demo.
 - **No dependencies**, no network requests, and nothing stored outside the page it is in.
 
 ### What's in it
@@ -687,7 +687,7 @@ element.addEventListener("sugoroku-turn", (event) => console.log(event.detail.no
 
 Tap a checker and then a point (the places it may go light up), or drag it there. A turn may
 be undone move by move until Done. The doubling cube is offered, taken and dropped with
-buttons. The computer plays either side. Words are in English and Japanese and follow the
+buttons. The computer plays either side. Words are in English, Japanese and French and follow the
 page's `lang`.
 
 - **Dice** are rolled by a button, or (`dice: "host"`) given by the page: it hears
@@ -840,7 +840,7 @@ Any browser with ES2020 modules, custom elements, Pointer Events, `ResizeObserve
 
 ## Languages
 
-English and Japanese, chosen by the `lang` of the board's element or the page's, and followed when it changes. The demo has a chooser of its own and takes the browser's language on a first visit. The board's words (`SUGOROKU_STRINGS`) are in both. **Japanese: included; not yet reviewed by a native reader. Corrections welcome.** Every string of the board is listed beside its English in [docs/strings-ja.md](./docs/strings-ja.md), and there is an [issue template](https://github.com/johnmorrisdotca/sugoroku/issues/new?template=fix-a-translation.md) for fixing one. Any other language is a table of your own. The rules' notation is the standard one (`24/18 13/11`) in either.
+English, Japanese and French, chosen by the `lang` of the board's element or the page's (any `fr-*` tag is French), and followed when it changes. The demo has a chooser of its own for English and Japanese and takes the browser's language on a first visit; its builder and embed page also offer French. The board's words (`SUGOROKU_STRINGS`) are in all three. **Japanese and French: included; not yet reviewed by a native reader. Corrections welcome.** Every string of the board is listed beside its English in [docs/strings-ja.md](./docs/strings-ja.md) and [docs/strings-fr.md](./docs/strings-fr.md), and there is an [issue template](https://github.com/johnmorrisdotca/sugoroku/issues/new?template=fix-a-translation.md) for fixing one. Any other language is a table of your own. The rules' notation is the standard one (`24/18 13/11`) in each.
 
 ## Roadmap
 
@@ -973,7 +973,7 @@ Please follow the [code of conduct](./CODE_OF_CONDUCT.md). A record or a positio
 
 See [CHANGELOG.md](./CHANGELOG.md).
 
-The latest release, 1.1.1, changes nothing a player sees.
+The latest release, 1.2.0, adds French to the board's words.
 
 ## Licence
 

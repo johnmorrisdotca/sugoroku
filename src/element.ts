@@ -378,7 +378,7 @@ export class SugorokuBoard extends SugorokuFrame {
 
   #look(): Parameters<SugorokuMount["set"]>[0] {
     const view = this.getAttribute("view");
-    const language = oneOf(this.getAttribute("lang"), ["en", "ja"] as const) ?? this.#options.language;
+    const language = oneOf(this.getAttribute("lang"), ["en", "ja", "fr"] as const) ?? this.#options.language;
     return {
       board: oneOf<SugorokuBoardName>(this.getAttribute("board"), SUGOROKU_BOARD_NAMES) ?? this.#options.board,
       checkers:
