@@ -261,9 +261,13 @@ test("the page speaks Japanese when asked, the board's words with it", async ({ 
   await expect(page.locator(primary)).toHaveText("振って先攻を決める");
   await expect(page.locator(`${at("board")} .sgp-status`)).toContainText("サイコロ");
   await expect(page.locator("html")).toHaveAttribute("lang", "ja");
-  await tap(page, "[data-lang=en]");
+  await page.locator("header kazoku-menu.fam-menu button.opener").click();
+  await page.locator('kazoku-language-picker button[data-v="en"]').click();
+  await page.keyboard.press("Escape");
   await expect(page.locator(primary)).toHaveText("Roll to start");
-  await tap(page, "[data-lang=ja]");
+  await page.locator("header kazoku-menu.fam-menu button.opener").click();
+  await page.locator('kazoku-language-picker button[data-v="ja"]').click();
+  await page.keyboard.press("Escape");
   await expect(page.locator(primary)).toHaveText("振って先攻を決める");
 });
 

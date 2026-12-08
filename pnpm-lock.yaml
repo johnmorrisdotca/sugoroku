@@ -12,8 +12,8 @@ importers:
         specifier: 2.6.4
         version: 2.6.4
       '@johnmorrisdotca/kazoku-ui':
-        specifier: file:/private/tmp/claude-501/-Users-john-Projects-kamon-crests/a63359be-8c27-4187-8b08-6a430ba35e3a/scratchpad/pack13/johnmorrisdotca-kazoku-ui-1.3.0.tgz
-        version: file:../../../../../../private/tmp/claude-501/-Users-john-Projects-kamon-crests/a63359be-8c27-4187-8b08-6a430ba35e3a/scratchpad/pack13/johnmorrisdotca-kazoku-ui-1.3.0.tgz(esbuild@0.28.2)(marked@18.1.1)(pagefind@1.5.2)(typescript@5.9.3)
+        specifier: ^1.3.0
+        version: 1.3.0(esbuild@0.28.2)(marked@18.1.1)(pagefind@1.5.2)(typescript@5.9.3)
       '@playwright/test':
         specifier: ^1.63.0
         version: 1.63.0
@@ -256,9 +256,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@johnmorrisdotca/kazoku-ui@file:../../../../../../private/tmp/claude-501/-Users-john-Projects-kamon-crests/a63359be-8c27-4187-8b08-6a430ba35e3a/scratchpad/pack13/johnmorrisdotca-kazoku-ui-1.3.0.tgz':
-    resolution: {integrity: sha512-NkLt+BAGSwSXc68iYZOj4ULj+4iXLGbe+k77kYD6fxcgYhJ4u60rYYcbNxDvK4pxLVb1W/b7bZ6i79ildioboQ==, tarball: file:../../../../../../private/tmp/claude-501/-Users-john-Projects-kamon-crests/a63359be-8c27-4187-8b08-6a430ba35e3a/scratchpad/pack13/johnmorrisdotca-kazoku-ui-1.3.0.tgz}
-    version: 1.3.0
+  '@johnmorrisdotca/kazoku-ui@1.3.0':
+    resolution: {integrity: sha512-HUO6W4CUGsRyIvrGmZ8hRLgcMB/77/CfbbhzvgLGcsUGVrXQX0j4SSCXPJFpgf5qP3mNe5/dIwWcZpieezk2Vw==}
     engines: {node: '>=22'}
     hasBin: true
     peerDependencies:
@@ -842,7 +841,7 @@ snapshots:
   '@esbuild/win32-x64@0.28.2':
     optional: true
 
-  '@johnmorrisdotca/kazoku-ui@file:../../../../../../private/tmp/claude-501/-Users-john-Projects-kamon-crests/a63359be-8c27-4187-8b08-6a430ba35e3a/scratchpad/pack13/johnmorrisdotca-kazoku-ui-1.3.0.tgz(esbuild@0.28.2)(marked@18.1.1)(pagefind@1.5.2)(typescript@5.9.3)':
+  '@johnmorrisdotca/kazoku-ui@1.3.0(esbuild@0.28.2)(marked@18.1.1)(pagefind@1.5.2)(typescript@5.9.3)':
     optionalDependencies:
       esbuild: 0.28.2
       marked: 18.1.1
