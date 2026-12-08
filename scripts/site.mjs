@@ -159,7 +159,7 @@ const page = `<!doctype html>
       </section>
       ${familyFooter({ id })}
     </main>
-    <script>${FAMILY_SCRIPT}</script>
+    <script>${FAMILY_SCRIPT}</script>\n<script type="module" src="kazoku-parts.js"></script>
     <script type="module" src="dist/element-define.js"></script>
     <script type="module" src="demo.js"></script>
   </body>
@@ -199,7 +199,7 @@ const builderParts = {
   }),
   unreviewed: familyUnreviewed({ id }),
   footer: familyFooter({ id }),
-  script: `<script>${FAMILY_SCRIPT}</script>`,
+  script: `<script>${FAMILY_SCRIPT}</script>\n<script type="module" src="kazoku-parts.js"></script>`,
 };
 writeFileSync(
   "site/builder.html",

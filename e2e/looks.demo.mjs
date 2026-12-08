@@ -99,7 +99,9 @@ test("keeps the board's box one shape when the page is read in Japanese", async 
       .boundingBox()
       .then(({ width, height }) => [Math.round(width), Math.round(height)]);
   const english = await box();
-  await page.locator("[data-lang=ja]").click();
+  await page.locator("header kazoku-menu.fam-menu button.opener").click();
+  await page.locator('kazoku-language-picker button[data-v="ja"]').click();
+  await page.keyboard.press("Escape");
   expect(await box()).toEqual(english);
 });
 

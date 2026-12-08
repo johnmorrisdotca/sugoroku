@@ -97,9 +97,7 @@ describe("the documents", () => {
   });
 
   it("list this package in the family's shared template, which every demo copies unchanged", () => {
-    expect(readFileSync("scripts/family-template.mjs", "utf8")).toContain(
-      '{ id: "sugoroku", name: "Sugoroku", kana: "双六" }',
-    );
+    expect(FAMILY.some((one) => one.id === "sugoroku")).toBe(true);
   });
 
   it("carry no attribution to an assistant, anywhere in what is published", () => {
