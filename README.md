@@ -823,7 +823,7 @@ What is done, and what is not, in the mounted board and the tag:
 - **The board says what is happening.** A line under the board says whose turn it is, what the dice are, and what is wanted next ("Your roll.", "Roll the dice: the higher die goes first."), and the score and cube are a line above it. The words follow the page's `lang`.
 - **Buttons are big.** The three buttons are one size whatever they say, each at least 48 pixels high.
 - **Not by colour alone.** The two sides differ in lightness, the cube and the dice show numbers, the checker picked up and the points it may go to are marked by a ring and a mark, and every point can carry its number (`numbers: true`).
-- **Motion.** Nothing on the board animates. Under reduced motion the computer answers at once instead of after 450 milliseconds, and the board is steady in size, so a page does not shift as a game goes on.
+- **Motion.** Nothing on the board animates. Under reduced motion the computer answers at once instead of after 450 ms, and the board is steady in size, so a page does not shift as a game goes on.
 - **Contrast.** One of the four sets of checkers is `contrast`, and every colour is a CSS variable.
 - **Without a pointer.** The engine decides every legal play (`legalPlaysOf`) and writes it in notation (`formatPlay`), so a host can offer the plays as a list or a text box. A screen reader hears the board as a drawing with a status line beside it.
 - **Known to fall short.** No keyboard play on the mounted board; the Japanese words have not been read by a native reader ([Languages](#languages)).
@@ -976,7 +976,7 @@ Please follow the [code of conduct](./CODE_OF_CONDUCT.md). A record that makes t
 
 ## Changes
 
-See [CHANGELOG.md](./CHANGELOG.md).
+See [CHANGELOG.md](./CHANGELOG.md) for each release.
 
 ## Licence
 
