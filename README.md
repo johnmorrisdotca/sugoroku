@@ -92,14 +92,14 @@ And in a page, a game to play against the computer, by touch and mouse, with not
 
 ### What's in it
 
-Each picture is a board drawn by the package's `drawSugoroku`, taken from [the demo](https://johnmorrisdotca.github.io/sugoroku/) with `pnpm screenshots:readme`, in light and dark: the opening position of six of the seven variants (Anti-Backgammon starts as the classic does). The hero is a seeded match, played up by the package's own computer. The pictures come again.
+Each picture is a board drawn by `drawSugoroku`, taken from [the demo](https://johnmorrisdotca.github.io/sugoroku/) with `pnpm screenshots:readme`, in light and dark: the opening position of six of the seven variants (Anti-Backgammon starts as the classic does). The hero is a seeded match played up by the package's own computer.
 
 <table>
 <tr>
 <td align="center" valign="top" width="50%">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/sugoroku/main/docs/images/backgammon-desk-dark.webp">
-<img src="https://raw.githubusercontent.com/johnmorrisdotca/sugoroku/main/docs/images/backgammon-desk-light.webp" alt="The classic backgammon board at the start: fifteen black and fifteen white checkers on the points of a green board with red and cream triangles, the bar down the middle, a cube in the middle of the left rail and a tray each side." width="400">
+<img src="https://raw.githubusercontent.com/johnmorrisdotca/sugoroku/main/docs/images/backgammon-desk-light.webp" alt="The classic backgammon board at the start: fifteen black and fifteen white checkers on the points of a green board, the bar down the middle, a cube on the left rail and a tray each side." width="400">
 </picture>
 <br><em><strong>Backgammon</strong>: fifteen each, two dice, bear off first.</em>
 </td>
@@ -596,8 +596,7 @@ result …
 
 ## The computer
 
-Four strengths, none of them slow, written for this package: nothing in it is taken from any
-other program, and none of it is GPL.
+Four strengths, none of them slow, written for this package; none of it is GPL.
 
 | Strength | What it does |
 | --- | --- |
@@ -615,11 +614,10 @@ other way up.
 
 Measured on a laptop (Node 24, games from fixed seeds, colours alternating): `greedy` beat
 `random` in 200 of 200 games, and over 240 games each `careful` beat `greedy` 57% of the time
-and `strong` 55%: a gap that small is what one turn of lookahead buys at a game with
-dice this loud. A move takes a median of 0.1 ms (most turns have few plays), 37 ms for the
-slowest twentieth of `strong`'s, and no more than 71 ms: the lookahead is held to a budget
-(`budget`, 60 ms) after which it stops looking at further candidates, so a position of
-hundreds of plays, such as a double, stays well under a tenth of a second.
+and `strong` 55%: what one turn of lookahead buys at a game with dice this loud. A move takes
+a median of 0.1 ms, 37 ms for the slowest twentieth of `strong`'s, and no more than 71 ms: the
+lookahead is held to a budget (`budget`, 60 ms) after which it stops looking at further
+candidates, so a position of hundreds of plays, such as a double, stays well under a tenth of a second.
 
 **The cube** is simple and documented: in a race (the sides have passed one another) it uses
 the [Keith count](https://bkgm.com/articles/CubeHandlingInRaces/): each side's pips with a
@@ -686,9 +684,8 @@ element.addEventListener("sugoroku-turn", (event) => console.log(event.detail.no
 ```
 
 Tap a checker and then a point (the places it may go light up), or drag it there. A turn may
-be undone move by move until Done. The doubling cube is offered, taken and dropped with
-buttons. The computer plays either side. Words are in English, Japanese and French and follow the
-page's `lang`.
+be undone move by move until Done. The cube is offered, taken and dropped with buttons. The
+computer plays either side. Words are in English, Japanese and French and follow the page's `lang`.
 
 - **Dice** are rolled by a button, or (`dice: "host"`) given by the page: it hears
   `sugoroku-need-dice` and answers with `board.roll([3, 1])`.
@@ -696,12 +693,11 @@ page's `lang`.
   `sugoroku-turn`, `sugoroku-cube` and `sugoroku-end`, each with a `detail` of the side, the
   game, the match and what happened (notation and all). `board.record()` is the match so far as
   a record a server can replay.
-- **Sounds** (`sound: true`): a checker set down, a checker hit, the dice and the cube turning.
-  They are short CC0 clips from Kenney's Casino Audio pack, in the package's `sounds/` folder
-  and found beside the code; give `sound: { dice: "/my/dice.wav" }` to serve your own.
-- **The box is steady**, the buttons are three of one size in the same places whatever they
-  say, nothing the player touches can be selected, and the board stands up in a narrow page
-  (`orientation: "auto"`).
+- **Sounds** (`sound: true`): a checker set down or hit, the dice and the cube turning, as short
+  CC0 clips from Kenney's Casino Audio pack in the package's `sounds/` folder; give
+  `sound: { dice: "/my/dice.wav" }` to serve your own.
+- **The box is steady**, the three buttons keep one size and place, and the board stands up in
+  a narrow page (`orientation: "auto"`).
 - A board is also a **tag**, `<sugoroku-board>` (`@johnmorrisdotca/sugoroku/element/define`),
   with the options as attributes: `variant`, `points`, `cube`, `crawford`, `jacoby`, `beaver`,
   `gammons`, `preset`, `seed`, `dice`, `white` and `black` (a strength for a side the computer
@@ -711,7 +707,7 @@ page's `lang`.
 
 ## API
 
-The [documentation](https://johnmorrisdotca.github.io/sugoroku/docs/) provides paired guides, local search and checked examples. The [API index](https://johnmorrisdotca.github.io/sugoroku/api.html) retains export anchors.
+The [documentation](https://johnmorrisdotca.github.io/sugoroku/docs/) has paired guides, search and checked examples; the [API index](https://johnmorrisdotca.github.io/sugoroku/api.html) has the export anchors.
 
 | Export | What it does |
 | --- | --- |
@@ -759,7 +755,7 @@ there are no dependencies. The generated [API reference](https://johnmorrisdotca
 
 ## Theming
 
-Nothing here is branded: a site chooses its own colours. The board is drawn in code, and coloured by custom properties on `.sugoroku`, so a page sets only the ones it wants different. The felt follows `--felt` where the page defines one, and the whole board follows the device's light or dark setting; `data-theme="light"` or `"dark"` on `<html>` (or on the board) forces one. Four of the properties, the points' two tones and the felt among them, are also set by a named `board` (`green`, `blue`, `red`, `black`, `wood`) and the checkers by a named `checkers` set (`classic`, `red-and-white`, `gold-and-blue`, `contrast`); any single colour is passed as `colours` and becomes the matching property.
+The board is drawn in code and coloured by custom properties on `.sugoroku`; a page sets only the ones it wants different. The felt follows `--felt` if the page defines one, and the board follows the device's light or dark setting; `data-theme="light"` or `"dark"` on `<html>` (or on the board) forces one. Four of the properties, the points' two tones and the felt among them, are also set by a named `board` (`green`, `blue`, `red`, `black`, `wood`) and the checkers by a named `checkers` set (`classic`, `red-and-white`, `gold-and-blue`, `contrast`); any single colour is passed as `colours` and becomes the matching property.
 
 **The board** (`drawSugoroku`), custom properties on `.sugoroku`:
 
@@ -799,11 +795,11 @@ Nothing here is branded: a site chooses its own colours. The board is drawn in c
 .sugoroku-play { --sgp-accent: #8a1c1c; }
 ```
 
-The demo's own page is the worked example: its green felt and its cloth patches are the family's stylesheet, [`demo/family.css`](./demo/family.css), which is the same file byte for byte in every sibling's demo, and a test holds it to its hash. Points, bar and trays carry `data-board`, `data-bar` and `data-tray` for a page to listen on; checkers carry `data-side`.
+Points, bar and trays carry `data-board`, `data-bar` and `data-tray` for a page to listen on; checkers carry `data-side`.
 
 ## Limits
 
-All of these are held by tests, and the ones with a name are exported.
+All of these are held by tests; the named ones are exported.
 
 | Limit | Value | Where |
 | --- | --- | --- |
@@ -819,65 +815,57 @@ All of these are held by tests, and the ones with a name are exported.
 | A position ID | 14 characters, for the standard board; null for Backgammon Race and Tabula | `positionId` |
 | A record | starts with `sugoroku 1` | `RECORD_VERSION` |
 
-The look-ahead is held to a time budget, not to a count of moves: a position of hundreds of plays, such as a double, stays well under a tenth of a second.
-
 ## Accessibility
 
-Backgammon is played by sight and by touch, so what a person who cannot see the board hears, and what a person who cannot drag can do, matter. What is done, and what is not, in the mounted board and the tag:
+What is done, and what is not, in the mounted board and the tag:
 
-- **Tap or drag.** A checker is picked up with a tap and put down with a tap on a point (the places it may go light up), or dragged; no move needs a drag, and nothing needs two fingers or a double tap. A turn may be undone move by move until Done.
-- **The board says what is happening.** A line under the board says whose turn it is, what the dice are, and what is wanted next ("Your roll.", "Roll the dice: the higher die goes first."), and the score and the cube are a line of text above it. The words are English or Japanese by the page's `lang`.
-- **Buttons are big.** The three buttons are one size in the same places whatever they say, and each is at least 48 pixels high.
-- **Not by colour alone.** The two sides differ in lightness (cream and dark checkers), the cube and the dice show numbers, the checker picked up and the points it may go to are marked by a ring and a mark, and every point can carry its number (`numbers: true`).
-- **Motion.** Nothing on the board animates. Under a request for reduced motion the computer answers at once instead of after a pause of 450 milliseconds, and the board is steady in size whatever is on it, so a page does not shift as a game goes on.
-- **Contrast.** There are five boards and four sets of checkers, one of them `contrast`, and every colour is a CSS variable.
-- **Without a pointer.** The engine decides every legal play (`legalPlaysOf`) and writes it in notation (`formatPlay`), so a host can offer the plays as a list or a text box; the board's own points and checkers are not yet reachable by keyboard, and a screen reader hears the board as a drawing with a status line beside it.
+- **Tap or drag.** A checker is picked up with a tap and put down with a tap on a point, or dragged; no move needs a drag, and nothing needs two fingers or a double tap. A turn may be undone until Done. The cube
+- **The board says what is happening.** A line under the board says whose turn it is, what the dice are, and what is wanted next ("Your roll.", "Roll the dice: the higher die goes first."), and the score and cube are a line above it. The words follow the page's `lang`.
+- **Buttons are big.** The three buttons are one size whatever they say, each at least 48 pixels high.
+- **Not by colour alone.** The two sides differ in lightness, the cube and the dice show numbers, the checker picked up and the points it may go to are marked by a ring and a mark, and every point can carry its number (`numbers: true`).
+- **Motion.** Nothing on the board animates. Under reduced motion the computer answers at once instead of after 450 milliseconds, and the board is steady in size, so a page does not shift as a game goes on.
+- **Contrast.** One of the four sets of checkers is `contrast`, and every colour is a CSS variable.
+- **Without a pointer.** The engine decides every legal play (`legalPlaysOf`) and writes it in notation (`formatPlay`), so a host can offer the plays as a list or a text box. A screen reader hears the board as a drawing with a status line beside it.
 - **Known to fall short.** No keyboard play on the mounted board; the Japanese words have not been read by a native reader ([Languages](#languages)).
 
 ## Browser support
 
-Any browser with ES2020 modules, custom elements, Pointer Events, `ResizeObserver` and CSS `color-mix`: Chrome and Edge 111, Safari 16.2, Firefox 113, all from early 2023. The element draws in the page's own DOM, with no shadow DOM. The demo is played in a real Chromium at a phone's width (with touch) and a desk's, and in WebKit, Safari's engine, at a phone's width; Firefox is not in that run. The package itself (the rules, the formats and the computer) needs no DOM: it runs in Node 22 or later (CI tests 22 and 24). Deno and Bun are not tested. The sounds need `Audio` and are off unless asked for.
+Any browser with ES2020 modules, custom elements, Pointer Events, `ResizeObserver` and CSS `color-mix`: Chrome and Edge 111, Safari 16.2, Firefox 113. The element draws in the page's own DOM, with no shadow DOM. The demo is played in Chromium at a phone's width (with touch) and a desk's, and in WebKit at a phone's width; Firefox is not in that run. The rules, the formats and the computer need no DOM and run in Node 22 or later (CI tests 22 and 24); Deno and Bun are not tested. The sounds need `Audio` and are off unless asked for.
 
 ## Languages
 
-English, Japanese and French, chosen by the `lang` of the board's element or the page's (any `fr-*` tag is French), and followed when it changes. The demo has a chooser of its own for English and Japanese and takes the browser's language on a first visit; its builder and embed page also offer French. The board's words (`SUGOROKU_STRINGS`) are in all three. **Japanese and French: included; not yet reviewed by a native reader. Corrections welcome.** Every string of the board is listed beside its English in [docs/strings-ja.md](./docs/strings-ja.md) and [docs/strings-fr.md](./docs/strings-fr.md), and there is an [issue template](https://github.com/johnmorrisdotca/sugoroku/issues/new?template=fix-a-translation.md) for fixing one. Any other language is a table of your own. The rules' notation is the standard one (`24/18 13/11`) in each.
+English, Japanese and French, chosen by the `lang` of the board's element or the page's (any `fr-*` tag is French), and followed when it changes. The board's words (`SUGOROKU_STRINGS`) are in all three. **Japanese and French: included; not yet reviewed by a native reader. Corrections welcome.** Every string of the board is listed beside its English in [docs/strings-ja.md](./docs/strings-ja.md) and [docs/strings-fr.md](./docs/strings-fr.md), and there is an [issue template](https://github.com/johnmorrisdotca/sugoroku/issues/new?template=fix-a-translation.md) for fixing one. Any other language is a table of your own. The notation is the standard one (`24/18 13/11`) in each.
 
 ## Roadmap
 
-Not here yet, and each welcome as an [issue](https://github.com/johnmorrisdotca/sugoroku/issues):
+Not here yet, each welcome as an [issue](https://github.com/johnmorrisdotca/sugoroku/issues):
 
 - Keyboard play. The board is played by touch and mouse; there are no key handlers yet.
 - A command line: play a game between two computers and print it as text, replay a record, read a position ID.
 
-Left out on purpose: play over a network, which needs a server (a record is plain text, so your own server can carry it), and anything played for stakes.
+Left out: play over a network (a record is plain text, so your own server can carry it), and anything played for stakes.
 
 ## Architecture
 
-The board, move, turn, game and match layers, record validation and drawing are explained in the [architecture guide](docs/guides/architecture.md), which preserves the complete source tree.
+The layers (board, move, turn, game, match, record, drawing) are in the [architecture guide](docs/guides/architecture.md).
 
 ## The name
 
 *Sugoroku* (双六) is the Japanese name for backgammon, and the name of its Japanese cousin.
 *Ban-sugoroku* (盤双六, "board sugoroku") is a tables game of the backgammon family that
-came to Japan from China, by the seventh century at the latest, where it was played by the
-nobility through the Nara and Heian periods and is in *The Pillow Book* and *The Tale of
-Genji*. It was forbidden for gambling more than once: first in 689 (by Empress Jitō, as
-the *Nihon Shoki* records) and again in 754. The characters 双六 are "double six": the
-game was a matter of dice, and what the Japanese Wikipedia gives as the origin of the name
-is that the throw of two dice, double six, the highest, so often decided it. Today the
-word more often means *e-sugoroku* (絵双六, "picture sugoroku"), the children's race game
-of the board with a single die, which grew out of the older game. The board game itself
-fell out of use in Japan, and backgammon came back to it in the Meiji era as "Western
-sugoroku" (西洋双六).
+came to Japan from China by the seventh century at the latest, and was played by the
+nobility through the Nara and Heian periods. It was forbidden for gambling in 689 and
+again in 754. 双六 is "double six", the highest throw of two dice. Today the word more
+often means *e-sugoroku* (絵双六), the children's race game with a single die, which grew
+out of the older game; backgammon came back in the Meiji era as "Western sugoroku" (西洋双六).
 
 This package is for the older game. The sources are
 [Sugoroku on Wikipedia](https://en.wikipedia.org/wiki/Sugoroku) and
-[すごろく on the Japanese Wikipedia](https://ja.wikipedia.org/wiki/%E3%81%99%E3%81%94%E3%82%8D%E3%81%8F),
-which cites the *Nihon Shoki* and the *Shoku Nihongi*; checked 2026-10-01.
+[すごろく on the Japanese Wikipedia](https://ja.wikipedia.org/wiki/%E3%81%99%E3%81%94%E3%82%8D%E3%81%8F); checked 2026-10-01.
 
 ## Where it comes from, and where it is used
 
-Sugoroku was made for [Itsutsu](https://itsutsu.com), a site for board games, puzzles, card games and dice games played at your own pace. *Itsutsu* (五つ) is Japanese for "five", after five in a row, the game the site began with. The variants are the ones ItsYourTurn.com and GoldToken.com offered; [docs/VARIANTS.md](./docs/VARIANTS.md) says how each name was read and from which pages. The computer player, the evaluation and the cube are written for this package, and nothing in them is taken from any other program.
+Sugoroku was made for [Itsutsu](https://itsutsu.com), a site for board games, puzzles, card games and dice games played at your own pace. The variants are the ones ItsYourTurn.com and GoldToken.com offered; [docs/VARIANTS.md](./docs/VARIANTS.md) says how each name was read and from which pages. The computer player, the evaluation and the cube are written for this package.
 
 ### Used by
 
@@ -885,8 +873,8 @@ Nobody is listed yet. Using Sugoroku in something? Open an *Add my project* issu
 
 ### The family
 
-<!-- family:start (made by scripts/family-readme.mjs from scripts/family-template.mjs; change those, not this) -->
-Sugoroku is one of thirty-two packages, each made for the same site, each at
+<!-- family:start (made by kazoku-family-readme from @johnmorrisdotca/kazoku-ui/family-template; change that, not this) -->
+Sugoroku is one of forty-three packages, each made for the same site, each at
 [github.com/johnmorrisdotca](https://github.com/johnmorrisdotca) or [github.com/spxis](https://github.com/spxis). The code of every one is MIT.
 
 **Games — board**
@@ -899,6 +887,7 @@ Sugoroku is one of thirty-two packages, each made for the same site, each at
 
 **Games — cards & tiles**
 
+- [Fuda Cards](https://github.com/johnmorrisdotca/fuda-cards) (札): collectible card frames with a true thickness, foil, stacks, wear and a binder, as two web components. [Demo](https://johnmorrisdotca.github.io/fuda-cards/).
 - [Hitotsu](https://github.com/johnmorrisdotca/hitotsu) (一つ): a colour-card shedding game for two to eight, with the house rules people play. [Demo](https://johnmorrisdotca.github.io/hitotsu/).
 - [Jarajara](https://github.com/johnmorrisdotca/jarajara) (ジャラジャラ): mahjong tiles drawn as SVG, stacked layouts, and the matching solitaire Awase. [Demo](https://johnmorrisdotca.github.io/jarajara/).
 - [Kumimoji](https://github.com/johnmorrisdotca/kumimoji) (組み文字): a crossword tile race, in English and Japanese kana. [Demo](https://johnmorrisdotca.github.io/kumimoji/).
@@ -925,28 +914,44 @@ Sugoroku is one of thirty-two packages, each made for the same site, each at
 
 - [Bushu](https://github.com/johnmorrisdotca/bushu) (部首): find a kanji by the parts it is made of. [Demo](https://johnmorrisdotca.github.io/bushu/).
 - [Hikidashi](https://github.com/johnmorrisdotca/hikidashi) (引き出し): a drawer of small Japanese text tools: era dates, kanji numerals, readings and sentence difficulty. [Demo](https://johnmorrisdotca.github.io/hikidashi/).
+- [Jisho](https://github.com/johnmorrisdotca/jisho) (辞書): words of Japanese looked up by reading or written form, and the grades, JLPT levels, readings and look-alike pairs of 2,999 kanji. [Demo](https://johnmorrisdotca.github.io/jisho/).
 - [Kotoba](https://github.com/johnmorrisdotca/kotoba) (言葉): word lists and word-game rules in English, French, German and Japanese. [Demo](https://johnmorrisdotca.github.io/kotoba/).
+- [Nanori](https://github.com/johnmorrisdotca/nanori) (名乗り): Japanese names for test data, weighted by real frequency. [Demo](https://johnmorrisdotca.github.io/nanori/).
+
+**Space Program X**
+
+- [Chikyu Earth](https://github.com/johnmorrisdotca/chikyu-earth) (地球): a line-drawn globe that turns at the Earth's own rate, with an optional realistic Earth from space and markers for any place. [Demo](https://johnmorrisdotca.github.io/chikyu-earth/).
+- [Hoshi Stars](https://github.com/johnmorrisdotca/hoshi-stars) (星): the stars you can see without a telescope, with names, colours and distances, the constellations with their lines and boundaries, and the Messier objects, drawn on any of seven sky maps. [Demo](https://johnmorrisdotca.github.io/hoshi-stars/).
+- [Uchusen Rockets](https://github.com/johnmorrisdotca/uchusen-rockets) (宇宙船): rockets drawn from sourced sizes, as line drawings and 3D views you can take apart and turn, with a check that a rocket really goes together. [Demo](https://johnmorrisdotca.github.io/uchusen-rockets/).
+- [Wakusei Planets](https://github.com/johnmorrisdotca/wakusei-planets) (惑星): the Sun, the planets and their moons, as line drawings, shaded drawings and painted surface maps, with their real sizes, tilt and rotation. [Demo](https://johnmorrisdotca.github.io/wakusei-planets/).
 
 **Geography & data**
 
 - [address-plus](https://github.com/johnmorrisdotca/address-plus) (アドレスプラス): parse and format addresses in the United States, Canada, Japan, Australia, France, Germany and the United Kingdom. [Demo](https://johnmorrisdotca.github.io/address-plus/).
 - [Chizu](https://github.com/johnmorrisdotca/chizu) (地図): maps of the world and of countries' regions, in English and Japanese, with a quiz and callouts. [Demo](https://johnmorrisdotca.github.io/chizu/).
+- [Hako Devices](https://github.com/johnmorrisdotca/hako-devices) (箱): line drawings and 3D views of computers, phones, consoles and NAS boxes, from published sizes. [Demo](https://johnmorrisdotca.github.io/hako-devices/).
 - [Hata](https://github.com/johnmorrisdotca/hata) (旗): country and regional flags as SVG, at their true proportions and keyed by ISO code. [Demo](https://johnmorrisdotca.github.io/hata/).
+- [Koyomi Calendars](https://github.com/johnmorrisdotca/koyomi-calendars) (暦): calendar-page icons and whole months as SVG, in light and dark, with page-turning from one day to the next. [Demo](https://johnmorrisdotca.github.io/koyomi-calendars/).
 - [Kuni](https://github.com/johnmorrisdotca/kuni) (国): countries and their regions, with ISO codes and names in English and Japanese. [Demo](https://johnmorrisdotca.github.io/kuni/).
 
 **Sports**
 
 - [Dougu Sports](https://github.com/johnmorrisdotca/dougu-sports) (道具): sports emblems as SVG: trophies, medals, crests, and the ball and gear of every sport, with optional 3D turning. [Demo](https://johnmorrisdotca.github.io/dougu-sports/).
 - [Kyogijo Stadiums](https://github.com/johnmorrisdotca/kyogijo-stadiums) (競技場): sports fields, rinks, courts and ballparks drawn to scale as SVG, with each team and the score on them. [Demo](https://johnmorrisdotca.github.io/kyogijo-stadiums/).
+- [Meigen Sports](https://github.com/johnmorrisdotca/meigen-sports) (名言): sports quotations and on-this-day history. [Demo](https://johnmorrisdotca.github.io/meigen-sports/).
 - [Senshu Jerseys](https://github.com/johnmorrisdotca/senshu-jerseys) (選手): sports jerseys, sweaters, kits, caps, helmets and retired-number banners as SVG, front and back, with optional 2.5D turning. [Demo](https://johnmorrisdotca.github.io/senshu-jerseys/).
 - [Taisen Brackets](https://github.com/johnmorrisdotca/taisen-brackets) (対戦): a sport-agnostic tournament bracket, drawn as SVG, from a list of ties. [Demo](https://johnmorrisdotca.github.io/taisen-brackets/).
+
+**Emblems & heraldry**
+
+- [Kamon Crests](https://github.com/johnmorrisdotca/kamon-crests) (家紋): Japanese family crests as SVG drawn from their construction, searchable by their parts, with a construction animation. [Demo](https://johnmorrisdotca.github.io/kamon-crests/).
 
 **Developer tools**
 
 - [REST in Pieces](https://github.com/spxis/rest-in-pieces) (レスト・イン・ピーシーズ): seeded test data and REST APIs for frontend development, with latency and error drills. [Demo](https://spxis.github.io/rest-in-pieces/).
 
 
-**This package is Sugoroku.** The demos of all thirty-two share one header and footer, so each links the rest.
+**This package is Sugoroku.** The demos of all forty-three share one header and footer, so each links the rest.
 <!-- family:end -->
 
 ## Development
@@ -961,19 +966,17 @@ pnpm test:readme    # every TypeScript and JavaScript example in this README, ty
 pnpm screenshots:readme   # retake the README's pictures into docs/images (builds the demo first)
 ```
 
-The pictures are taken on the maintainer's Mac and are retaken only when the look changes; they are in `docs/images` and are not in the package that npm installs.
+The pictures in `docs/images` are retaken only when the look changes, and are not in the package that npm installs.
 
 ## Contributing
 
 See [CONTRIBUTING.md](./CONTRIBUTING.md). The commands are under [Development](#development).
 
-Please follow the [code of conduct](./CODE_OF_CONDUCT.md). A record or a position that makes the replay or the computer run for long, or markup that gets out of the drawing, is for the [security policy](./SECURITY.md), not a public issue.
+Please follow the [code of conduct](./CODE_OF_CONDUCT.md). A record that makes the replay or the computer run for long, or markup that gets out of the drawing, is for the [security policy](./SECURITY.md).
 
 ## Changes
 
 See [CHANGELOG.md](./CHANGELOG.md).
-
-The latest release, 1.2.1, corrects two French lines about the doubling cube.
 
 ## Licence
 
