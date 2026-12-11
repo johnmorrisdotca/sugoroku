@@ -72,6 +72,46 @@ black 64: 24/14
 });
 
 describe("a record of whole games", () => {
+  it("records a beaver and acceptance, then replays an agreed draw without awarding points", () => {
+    const recorder = new GameRecorder(settingsFor("backgammon", { points: 0, cube: true, beaver: true }));
+    recorder.startGame();
+    recorder.opening([3, 1]);
+    recorder.turn(
+      "white",
+      [3, 1],
+      [
+        { from: 8, to: 5, die: 3, hit: false },
+        { from: 6, to: 5, die: 1, hit: false },
+      ],
+    );
+    recorder.double("black");
+    recorder.beaver("white");
+    recorder.take("black");
+    expect(replayRecord(recorder.text())).toMatchObject({
+      ok: true,
+      current: { phase: "before-roll", turn: "black", cube: { owner: "white", value: 4 } },
+    });
+
+    recorder.drawn();
+    recorder.result({ winner: null, how: "draw", kind: "single", multiplier: 1, cube: 4, points: 0 });
+    expect(replayRecord(recorder.text())).toMatchObject({
+      ok: true,
+      current: null,
+      match: { score: [0, 0] },
+      games: [{ result: { winner: null, how: "draw", cube: 4, points: 0 } }],
+    });
+  });
+
+  it("reports the line where a player rolls before an outstanding double is answered", () => {
+    const text = `${header("cube on\n").replace("points 1", "points 3")}game 1
+open 3 1
+white 31: 8/5 6/5
+black doubles
+black 64: 24/14
+`;
+    expect(replayRecord(text)).toEqual({ ok: false, line: 9, reason: "a double is waiting to be answered" });
+  });
+
   it("replays to exactly what was played, for every variant and for matches with the cube", () => {
     for (const key of VARIANT_KEYS) {
       for (const rules of [{}, { points: 3, cube: true, gammons: true }] as const) {
