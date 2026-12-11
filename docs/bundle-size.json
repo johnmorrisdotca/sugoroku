@@ -3,23 +3,23 @@
   "entries": {
     ".": {
       "minified": 31236,
-      "gzip": 11476
+      "gzip": 11555
     },
     "./draw": {
       "minified": 14530,
-      "gzip": 5158
+      "gzip": 5211
     },
     "./play": {
       "minified": 61078,
-      "gzip": 20755
+      "gzip": 20937
     },
     "./element": {
       "minified": 76150,
-      "gzip": 24901
+      "gzip": 25075
     },
     "./element/define": {
       "minified": 76160,
-      "gzip": 24910
+      "gzip": 25082
     }
   }
 }
