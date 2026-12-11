@@ -6,6 +6,11 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- Improve light-theme text contrast on the board, demo, embed builder and documentation. 明るいテーマで、盤面・デモ・埋め込みビルダー・ドキュメントの文字を読みやすくしました。
+- Keep the embed builder's option groups visible under headings. 埋め込みビルダーでは、設定を見出しの下に常に表示します。
+
 ## [1.2.1] - 2026-12-06
 
 ### Fixed

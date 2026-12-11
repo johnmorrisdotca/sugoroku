@@ -224,7 +224,7 @@ const seed =
 const delay = params.has("delay") ? Number(params.get("delay")) : undefined;
 let mount = null;
 
-const language = familyLanguage({
+const language = globalThis.familyLanguage({
   id: "sugoroku",
   words: WORDS,
   onChange: () => {

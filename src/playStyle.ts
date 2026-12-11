@@ -20,7 +20,7 @@ import { SUGOROKU_STYLE } from "./style.ts";
  */
 export const SUGOROKU_PLAY_STYLE = `${SUGOROKU_STYLE}
 .sugoroku-play {
-  --sgp-ink: #1f2320; --sgp-muted: #6b6f68; --sgp-rule: #ddd6c6; --sgp-surface: #fbf8f1; --sgp-accent: #b5452c; --sgp-good: #2f7a4f;
+  --sgp-ink: #1f2320; --sgp-muted: #62665f; --sgp-rule: #ddd6c6; --sgp-surface: #fbf8f1; --sgp-accent: #b5452c; --sgp-good: #2f7a4f;
   display: block; max-width: 100%; box-sizing: border-box; color: var(--sgp-ink); font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
   user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
 }

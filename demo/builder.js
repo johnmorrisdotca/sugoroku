@@ -364,9 +364,24 @@ mounted = builder.mount({
     position: { variant: "backgammon", size: "medium", lang: page.lang },
   },
   renderPreview: ({ maker, stage, attrs, settings, note, say }) => {
+    // Keep the family builder's controls visible in sections when it redraws an option group.
+    for (const group of document.querySelectorAll("#bld-groups > details")) {
+      const section = document.createElement("section");
+      section.className = group.className;
+      section.dataset.group = group.dataset.group;
+      const heading = document.createElement("h2");
+      const [summary, controls] = group.children;
+      heading.textContent = summary.textContent;
+      section.append(heading, controls);
+      group.replaceWith(section);
+    }
     if (problem(maker, settings)) {
       note.textContent = say("badSettings");
-      return { destroy() {} };
+      return {
+        destroy() {
+          // No preview was mounted.
+        },
+      };
     }
     const board = globalThis.document.createElement(`sugoroku-${maker}`);
     for (const [name, value] of attrs) board.setAttribute(name, value);

@@ -15,3 +15,15 @@ describe("the architecture guide", () => {
     expect(named).toEqual(files);
   });
 });
+
+it("keeps the compiler active and requires a reason when a line is expected to fail type checking", () => {
+  const files = readdirSync("src", { recursive: true }).filter((path) => path.endsWith(".ts"));
+  for (const file of files) {
+    const text = readFileSync(`src/${file}`, "utf8");
+    const directives = text.matchAll(/(?:\/\/|\/\*+|^\s*\*)\s*@(ts-nocheck|ts-expect-error)\b([^\r\n]*)/gm);
+    for (const [, directive, description] of directives) {
+      expect(directive, file).not.toBe("ts-nocheck");
+      expect(description.replace(/\*\/$|^\s*:?\s*/g, "").trim().length, file).toBeGreaterThanOrEqual(3);
+    }
+  }
+});

@@ -92,12 +92,24 @@ Bug reports and ideas go in the [issues](https://github.com/johnmorrisdotca/sugo
 
 ### Commands and rules
 
+Sugoroku inherits Biome's family settings from `@johnmorrisdotca/kazoku-ui/biome.json`.
+
 ```sh
-pnpm check          # lint, types and tests
+pnpm check          # Biome, TypeScript, build, package, and Vitest with coverage floors
 pnpm test:package   # pack it as npm does, install it in an empty project, import every entry
-pnpm test:demo      # build the demo and play it in real browsers (needs `pnpm exec playwright install chromium webkit` once)
+pnpm test:coverage  # measure lines, branches, functions and statements
+SUGOROKU_TEST_PORT=8826 pnpm test:demo  # Playwright, axe and Linux Chromium screenshots
+pnpm site           # build the demo into site/
+pnpm test:readme    # type-check and run the README examples
+pnpm screenshots:readme  # retake the README illustrations in docs/images
 pnpm docs:make      # rewrite docs/strings-ja.md after changing a word of the board
 ```
+
+Install the test browsers locally with `pnpm exec playwright install chromium webkit`.
+The screenshot comparisons use Linux x64 Chromium from the image pinned in CI.
+The README illustrations are updated when the look changes and stay out of the npm package.
+
+`pnpm check` でコードとカバレッジ下限を、`pnpm test:demo` で画面とアクセシビリティを検証します。
 
 A change to the rules is tested beside it, and must leave the engine agreeing with trying
 everything (`src/brute.fixture.ts`) on positions of every variant, and every variant's games

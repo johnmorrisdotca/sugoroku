@@ -2,6 +2,7 @@
 // shared header and footer, with the family's stylesheet, Sugoroku's own, the page's script, the
 // compiled library and the sounds beside it, and the API reference made from the source.
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { familyCssPath } from "@johnmorrisdotca/kazoku-ui/family-style";
 import {
   FAMILY_EMBED_BUILDER_WORDS,
   FAMILY_SCRIPT,
@@ -171,6 +172,8 @@ mkdirSync("site", { recursive: true });
 cpSync("demo", "site", { recursive: true });
 cpSync("dist", "site/dist", { recursive: true });
 cpSync("sounds", "site/sounds", { recursive: true });
+// Use a darker muted ink over the light family background. The dark theme keeps its own ink.
+writeFileSync("site/family.css", `${readFileSync(familyCssPath(), "utf8")}\n:root { --muted: #62665f; }\n`);
 writeFileSync("site/index.html", page);
 // The family's card, dark card and icon, at <site>/thumbnail.png, thumbnail-dark.png and icon.png.
 publishThumbnails(".", "site");

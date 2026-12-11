@@ -5,13 +5,17 @@ test("the shared builder covers playable and static options and writes every hos
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
   await serve(page);
-  await page.goto("http://sugoroku.test/builder.html?lang=ja");
+  await page.goto("/builder.html?lang=ja");
   await expect(page.locator("#bld-stage svg")).toBeVisible();
   await expect(page.locator("#bld-preview-title")).toHaveText("プレビュー");
   await expect(page.locator("#bld-copy")).toHaveText("コードをコピー");
+  await expect(page.getByRole("heading", { name: "ゲームと局面の設定" })).toBeVisible();
+  await expect(page.locator("#bld-groups details")).toHaveCount(0);
   for (const maker of ["board", "position"]) {
     await page.locator(`#bld-makers [data-maker="${maker}"]`).click();
     await expect(page.locator(`#bld-stage sugoroku-${maker} svg`)).toBeVisible();
+    await expect(page.getByRole("heading", { name: "表示の設定" })).toBeVisible();
+    await expect(page.locator("#bld-groups details")).toHaveCount(0);
     for (const format of ["element", "iframe", "module", "react", "vue", "svelte", "angular", "html", "url"]) {
       await page.locator(`#bld-formats [data-format="${format}"]`).click();
       await expect(page.locator("#bld-code")).not.toHaveText("");
@@ -22,7 +26,7 @@ test("the shared builder covers playable and static options and writes every hos
 });
 test("the playable board preserves native actions and callback changes preserve play", async ({ page }) => {
   await serve(page);
-  await page.goto("http://sugoroku.test/embed/?dice=host&size=small&label=Mine&theme=dark");
+  await page.goto("/embed/?dice=host&size=small&label=Mine&theme=dark");
   const board = page.locator("sugoroku-board");
   await expect(board.locator("svg")).toBeVisible();
   const result = await board.evaluate((element) => {
@@ -63,7 +67,7 @@ test("the playable board preserves native actions and callback changes preserve 
 });
 test("position IDs and JSON positions reproduce the native position for every variant", async ({ page }) => {
   await serve(page);
-  await page.goto("http://sugoroku.test/embed/position/?position=4HPwATDgc%2FABMA&turn=white&size=small");
+  await page.goto("/embed/position/?position=4HPwATDgc%2FABMA&turn=white&size=small");
   await expect(page.locator("svg")).toBeVisible();
   const result = await page.locator("sugoroku-position").evaluate(async (element) => {
     const { startPosition, VARIANTS, VARIANT_KEYS } = await import("../../dist/index.js");
@@ -84,7 +88,7 @@ test("position IDs and JSON positions reproduce the native position for every va
 });
 test("static and playable events compose across shadow roots with JSON-safe detail", async ({ page }) => {
   await serve(page);
-  await page.goto("http://sugoroku.test/embed/");
+  await page.goto("/embed/");
   await expect(page.locator("svg")).toBeVisible();
   const result = await page.evaluate(async () => {
     const { defineBoard, definePosition } = await import("../dist/element.js");
@@ -145,25 +149,27 @@ test("static and playable events compose across shadow roots with JSON-safe deta
 for (const maker of ["board", "position"])
   test(`copied ${maker} iframe forwards detail and fits a phone`, async ({ page }) => {
     await serve(page);
-    await page.goto("http://sugoroku.test/builder.html?lang=en");
+    await page.goto("/builder.html?lang=en");
     await expect(page.locator("#bld-stage svg")).toBeVisible();
     await page.locator(`#bld-makers [data-maker="${maker}"]`).click();
     await page.locator('#bld-formats [data-format="iframe"]').click();
+    const demo = new URL(page.url());
+    const article = `http://article.test:${demo.port}/`;
     const code = (await page.locator("#bld-code").textContent())
-      .replaceAll("https://johnmorrisdotca.github.io/sugoroku/", "http://sugoroku.test/")
+      .replaceAll("https://johnmorrisdotca.github.io/sugoroku/", `${demo.origin}/`)
       .replace('loading="lazy"', "");
-    await page.route("http://article.test/", (route) =>
+    await page.route(article, (route) =>
       route.fulfill({
         contentType: "text/html",
         body: `<style>body{margin:0;width:320px}</style><script>window.messages=[];addEventListener('message',e=>messages.push(e.data));</script>${code}`,
       }),
     );
-    await page.goto("http://article.test/");
+    await page.goto(article);
     await expect(page.frameLocator("iframe").locator("svg")).toBeVisible();
     await expect
       .poll(() => page.evaluate(() => globalThis.messages.some((m) => m.type === "sugoroku-load")))
       .toBe(true);
-    const frame = page.frames().find((f) => f.url().includes("sugoroku.test/embed/"));
+    const frame = page.frames().find((f) => f.url().startsWith(`${demo.origin}/embed/`));
     expect(
       await frame.evaluate(
         () =>
@@ -175,16 +181,14 @@ for (const maker of ["board", "position"])
   });
 test("malformed rules and positions are ignored while labels remain plain text", async ({ page }) => {
   await serve(page);
-  await page.goto(
-    "http://sugoroku.test/embed/?variant=bad&points=-1&jacoby=true&cube=false&width=Infinity&label=%3Cimg%3E",
-  );
+  await page.goto("/embed/?variant=bad&points=-1&jacoby=true&cube=false&width=Infinity&label=%3Cimg%3E");
   await expect(page.locator("svg")).toBeVisible();
   const board = page.locator("sugoroku-board");
   for (const name of ["variant", "points", "jacoby", "cube", "width"])
     await expect(board).not.toHaveAttribute(name, /.*/);
   await expect(board).toHaveAttribute("aria-label", "<img>");
   expect(await board.locator("img").count()).toBe(0);
-  await page.goto("http://sugoroku.test/embed/position/?position=%7Bbad%7D&turn=bad&theme=bad");
+  await page.goto("/embed/position/?position=%7Bbad%7D&turn=bad&theme=bad");
   await expect(page.locator("svg")).toBeVisible();
   for (const name of ["position", "turn", "theme"])
     await expect(page.locator("sugoroku-position")).not.toHaveAttribute(name, /.*/);
