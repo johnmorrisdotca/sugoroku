@@ -20,10 +20,12 @@ import { VERSION } from "./version.ts";
 const pkg = JSON.parse(readFileSync("package.json", "utf8"));
 const readme = readFileSync("README.md", "utf8");
 const variants = readFileSync("docs/VARIANTS.md", "utf8");
+const guide = (name) => readFileSync(`docs/guides/${name}.md`, "utf8");
 
 /** A README section's text, from its heading to the next heading of the same level. */
 const section = (heading) => {
-  const from = readme.indexOf(`\n## ${heading}\n`);
+  const at = new RegExp(`\n## ${heading}(?: / [^\n]+)?\n`).exec(readme);
+  const from = at ? at.index : -1;
   if (from < 0) throw new Error(`no “## ${heading}” in the README`);
   const next = readme.indexOf("\n## ", from + 5);
   return readme.slice(from, next < 0 ? undefined : next);
@@ -38,7 +40,7 @@ const rows = (text) =>
       line
         .split(/(?<!\\)\|/)
         .slice(1, -1)
-        .map((cell) => cell.replace(/\\\|/g, "|").trim()),
+        .map((cell) => cell.replace(/\\\|/g, "|").split("<br>")[0].trim()),
     );
 
 /** The custom properties a block of CSS declares: { name: value }. */
@@ -65,8 +67,8 @@ describe("the documents", () => {
     for (const entry of new Set(named)) expect(exported, entry).toContain(entry);
   });
 
-  it("name in the README every function the package exports by name, in the API table", async () => {
-    const api = readme.slice(readme.indexOf("## API"), readme.indexOf("## ", readme.indexOf("## API") + 5));
+  it("name in the API summary guide every function the package exports by name", async () => {
+    const api = guide("api-summary");
     const main = await import("./index.ts");
     const draw = await import("./draw-entry.ts");
     const play = await import("./play-entry.ts");
@@ -76,14 +78,14 @@ describe("the documents", () => {
     for (const name of functions) expect(api, name).toContain(name);
   });
 
-  it("name in the README every attribute of the element", () => {
+  it("name in the board guide every attribute of the element", () => {
     for (const attribute of SugorokuBoard.observedAttributes)
-      expect(readme, attribute).toMatch(new RegExp(`\`${attribute}[\`=]|\`${attribute}\``));
+      expect(guide("board-reference"), attribute).toMatch(new RegExp(`\`${attribute}[\`=]|\`${attribute}\``));
   });
 
-  it("name every variant in the README and in the variants document, and every name on the sites in the document", () => {
+  it("name every variant in the rules guide and in the variants document, and every name on the sites in the document", () => {
     for (const key of VARIANT_KEYS) {
-      expect(readme, key).toContain(`\`${key}\``);
+      expect(guide("rules-reference"), key).toContain(`\`${key}\``);
       expect(variants, key).toContain(`\`${key}\``);
     }
     for (const preset of PRESETS) {
@@ -180,7 +182,7 @@ describe("the README's promises", () => {
     const playLight = declarations(play.slice(0, play.indexOf("@media")));
     const playDark = declarations(play.slice(play.indexOf(':root[data-theme="dark"]')).split("}")[0]);
     const table = Object.fromEntries(
-      rows(section("Theming"))
+      rows(guide("theming"))
         .filter((row) => row[0].startsWith("`--"))
         .map((row) => [row[0].replace(/`/g, ""), row]),
     );
@@ -194,7 +196,8 @@ describe("the README's promises", () => {
   });
 
   it("states the limits as the code has them", () => {
-    const limits = section("Limits");
+    // The table's English half: a cell in two languages is "English<br>日本語".
+    const limits = rows(section("Limits")).map((row) => `| ${row.join(" | ")} |`).join("\n");
     expect(limits).toContain(`up to ${CUBE_LIMIT} |`);
     expect(limits).toContain(`| ${MOST_DRAWN}, then a count on the fifth |`);
     expect(MOST_DRAWN).toBe(5);

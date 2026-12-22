@@ -5,6 +5,9 @@
 <p align="center"><strong>Backgammon and its variants for JavaScript and TypeScript.</strong><br>
 The full rules, the doubling cube and match play with the Crawford rule, Nackgammon, Long Gammon, Hypergammon, Tabula, Anti-Backgammon and a race that starts from the bar, games written as text that a server can replay move by move, a seeded dice sequence, standard move notation, position IDs, a computer player in four strengths, and the board drawn as SVG and played by touch and mouse in any page with one call or one tag. No dependencies.</p>
 
+<p align="center"><strong>JavaScript と TypeScript で使える、バックギャモンと仲間のゲーム。</strong><br>
+完全な規則、ダブリングキューブとクロフォード規則のある試合、Nackgammon、Long Gammon、Hypergammon、Tabula、Anti-Backgammon とバーから始めるレース、サーバーで1手ずつ再生できる文字の記録、シードで決まるサイコロ、標準の手の表記、局面 ID、4段階の強さのコンピューター、そして SVG で描く盤です。呼び出し1つかタグ1つで、どのページでもタッチやマウスで遊べます。依存パッケージはありません。</p>
+
 <p align="center">
   <a href="https://github.com/johnmorrisdotca/sugoroku/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/johnmorrisdotca/sugoroku/actions/workflows/ci.yml/badge.svg"></a>
   <a href="https://www.npmjs.com/package/@johnmorrisdotca/sugoroku"><img alt="npm" src="https://img.shields.io/npm/v/@johnmorrisdotca/sugoroku?color=2f5d4a"></a>
@@ -24,14 +27,14 @@ The full rules, the doubling cube and match play with the Crawford rule, Nackgam
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/sugoroku/main/docs/images/hero-desk-dark.webp">
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/sugoroku/main/docs/images/hero-desk-light.webp" alt="The demo on a desk, in English: the page's header with its language chooser, Docs link and cloth swatches, the game chooser (Backgammon, Race, Anti, Nackgammon, Long Gammon, Hypergammon, Tabula), the player choices, and a backgammon board in the middle of a match to 3 with the doubling cube at 2, black and white checkers on a green board with red and cream points, and the Roll dice, Double and Undo buttons under it." width="720">
 </picture>
-<br><em>A match to 3 against the computer, the cube at 2, on a desk.</em>
+<br><em>A match to 3 against the computer, the cube at 2, on a desk.</em><br><em>パソコンで、コンピューターと3ポイントマッチ。キューブは2です。</em>
 </td>
 <td align="center" valign="top">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/sugoroku/main/docs/images/hero-phone-dark.webp">
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/sugoroku/main/docs/images/hero-phone-light.webp" alt="The demo on a phone, in Japanese, in the device's light or dark: the board standing up on its end, with the same match in progress and the three buttons under it." width="220">
 </picture>
-<br><em>The same board standing up on a phone, in Japanese.</em>
+<br><em>The same board standing up on a phone, in Japanese.</em><br><em>同じ盤をスマートフォンで縦向きに。表示は日本語です。</em>
 </td>
 </tr>
 </table>
@@ -42,7 +45,9 @@ names (Pro Backgammon, Backgammon to 3, 5, 7 or 9 points, Nackgammon, Long Gammo
 Hypergammon, Tabula, Backgammon Race, Anti-Backgammon), each as a setting of one game. It is
 played in [the demo](https://johnmorrisdotca.github.io/sugoroku/), with nothing to install.
 
-## In 30 seconds
+Sugoroku は、バックギャモンとその盤で遊ぶゲームのルールエンジンです。標準のゲームと、ItsYourTurn.com や GoldToken.com が独自の名前で提供していた仲間のゲーム（Pro Backgammon、3・5・7・9ポイントの Backgammon、Nackgammon、Long Gammon、Hypergammon、Tabula、Backgammon Race、Anti-Backgammon）を、1つのゲームの設定としてまとめています。[デモ](https://johnmorrisdotca.github.io/sugoroku/)なら何もインストールせずに遊べます。
+
+## In 30 seconds / 30秒で始める
 
 ```sh
 npm install @johnmorrisdotca/sugoroku
@@ -63,36 +68,52 @@ game = rollDice(game, rollFrom(dice));                 // the next side rolls
 
 And in a page, a game to play against the computer, by touch and mouse, with nothing else to set up:
 
+ページに置くだけで、タッチやマウスでコンピューターと対戦できます。ほかの準備は要りません。
+
 ```html
 <script type="module" src="https://cdn.jsdelivr.net/npm/@johnmorrisdotca/sugoroku@1/dist/element-define.js"></script>
 <sugoroku-board variant="nackgammon" points="5" cube gammons black="strong"></sugoroku-board>
 ```
 
-## Who it is for
+## Who it is for / こんな方に
 
 - **Game sites and apps** that want backgammon with the rules already right: every move
   checked, the cube, gammons and the Crawford rule scored, and games a server can replay
   from text to be sure what was played, with the dice held to a seed.
+  <br>**ゲームのサイトやアプリ**で、規則が正しく組み込まれたバックギャモンがほしい方。すべての手を確かめ、キューブ、ギャモン、クロフォード規則も得点に反映します。サーバーは文字の記録からゲームを再生して、何が指されたかを確かめられます。サイコロはシードで固定できます。
 - **Anyone making a board game on the backgammon board**, who wants a variant to be a row
   of settings rather than a new engine, and a computer opponent and a drawing that
   already work for it.
+  <br>**バックギャモンの盤を使うボードゲームを作る方。**新しいエンジンを作らず、設定の1行として種類を追加し、そのまま使えるコンピューター対戦と描画がほしい方に向いています。
 
-## Features
+## Features / 特長
 
 - **Seven variants as rows of settings**, not seven engines: the classic, Backgammon Race, Anti-Backgammon, Nackgammon, Long Gammon, Hypergammon and Tabula, and the named ways of playing the two old sites printed (`PRESETS`).
+  <br>**7種類のゲームは、7つのエンジンではなく設定の行です。**標準のゲーム、Backgammon Race、Anti-Backgammon、Nackgammon、Long Gammon、Hypergammon、Tabula と、2つの古いサイトが掲げていた名前付きの遊び方（`PRESETS`）があります。
 - **Every rule checked**: the dice that must be played, entry from the bar, hitting, bearing off, the doubling cube, gammons and backgammons, the Crawford rule, Jacoby and beavers in money play. Held to a brute-force search on thousands of positions of every variant.
+  <br>**すべての規則を確かめます。**使わなければならない目、バーからの復帰、ヒット、上がり、ダブリングキューブ、ギャモンとバックギャモン、クロフォード規則、マネープレイのジャコビーとビーバーです。どの種類も数千の局面で総当たりの探索と照らし合わせています。
 - **Games as text a server can replay**, move by move against the rules, with the dice held to a seed, so a server can tell dice the game was given from dice somebody made up.
+  <br>**サーバーで再生できる文字の記録。**規則に沿って1手ずつ再生し、サイコロはシードで固定されます。ゲームに与えられた目と、誰かが作った目をサーバーで見分けられます。
 - **Standard notation** (`24/18 13/11`, `bar/22*`, `6/off`) read and written, and position IDs in the GNU Backgammon form for the standard board.
+  <br>**標準の表記**（`24/18 13/11`、`bar/22*`、`6/off`）の読み書きと、標準の盤で使う GNU Backgammon 形式の局面 ID に対応します。
 - **A computer player in four strengths**, written for this package, none of it GPL, with a cube it takes and offers sensibly.
+  <br>**4段階の強さのコンピューター。**このパッケージ用に書いたもので、GPL のコードは含みません。キューブも適切に受けたり、かけたりします。
 - **Drawn as SVG text**, in an entry of its own: five boards, four sets of checkers, and either way up for a phone.
+  <br>**SVG のテキストとして描画します。**専用のエントリーに、5種類の盤と4組の駒があり、スマートフォン向けの縦向きにもできます。
 - **Played in any page** by touch and mouse (tap a checker then a point, or drag), as one function call (`mountSugoroku`) or one tag (`<sugoroku-board>`), with a match, a cube, undo and a record kept for you.
+  <br>**どのページでも遊べます。**タッチやマウス（駒を押して行き先を押すか、ドラッグ）で操作し、関数1つ（`mountSugoroku`）かタグ1つ（`<sugoroku-board>`）で置けます。試合、キューブ、手の取り消し、記録も管理します。
 - **Optional sounds**: short CC0 clips for a checker set down, a hit, the dice and the cube.
+  <br>**効果音（任意）。**駒を置く、ヒットする、サイコロとキューブを扱う短い CC0 の音です。
 - **English, Japanese and French** in the board's words; English and Japanese in the demo.
+  <br>盤面の言葉は**英語、日本語、フランス語**、デモは英語と日本語です。
 - **No dependencies**, no network requests, and nothing stored outside the page it is in.
+  <br>**依存パッケージはありません。**ネットワークへの通信はなく、置かれたページの外には何も保存しません。
 
-### What's in it
+### What's in it / 内容
 
 Each picture is a board drawn by `drawSugoroku`, taken from [the demo](https://johnmorrisdotca.github.io/sugoroku/) with `pnpm screenshots:readme`, in light and dark: the opening position of six of the seven variants (Anti-Backgammon starts as the classic does). The hero is a seeded match played up by the package's own computer.
+
+各画像は `drawSugoroku` が描いた盤面で、`pnpm screenshots:readme` により[デモ](https://johnmorrisdotca.github.io/sugoroku/)から明るい配色と暗い配色で撮っています。7種類のうち6種類の開始局面です（Anti-Backgammon の開始局面は標準と同じです）。上の大きな画像は、パッケージのコンピューターがシードを使って途中まで進めた試合です。
 
 <table>
 <tr>
@@ -101,14 +122,14 @@ Each picture is a board drawn by `drawSugoroku`, taken from [the demo](https://j
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/sugoroku/main/docs/images/backgammon-desk-dark.webp">
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/sugoroku/main/docs/images/backgammon-desk-light.webp" alt="The classic backgammon board at the start: fifteen black and fifteen white checkers on the points of a green board, the bar down the middle, a cube on the left rail and a tray each side." width="400">
 </picture>
-<br><em><strong>Backgammon</strong>: fifteen each, two dice, bear off first.</em>
+<br><em><strong>Backgammon</strong>: fifteen each, two dice, bear off first.</em><br><em><strong>Backgammon</strong>：各15個、サイコロ2つ。先に上がれば勝ちです。</em>
 </td>
 <td align="center" valign="top" width="50%">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/sugoroku/main/docs/images/nackgammon-desk-dark.webp">
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/sugoroku/main/docs/images/nackgammon-desk-light.webp" alt="A Nackgammon board at the start: the classic position with four back checkers on each side's 24-point instead of two." width="400">
 </picture>
-<br><em><strong>Nackgammon</strong>: four back checkers each, for a longer game.</em>
+<br><em><strong>Nackgammon</strong>: four back checkers each, for a longer game.</em><br><em><strong>Nackgammon</strong>：後ろの駒が各4個で、長いゲームになります。</em>
 </td>
 </tr>
 <tr>
@@ -117,14 +138,14 @@ Each picture is a board drawn by `drawSugoroku`, taken from [the demo](https://j
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/sugoroku/main/docs/images/long-gammon-desk-dark.webp">
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/sugoroku/main/docs/images/long-gammon-desk-light.webp" alt="A Long Gammon board at the start: all fifteen checkers of each side stacked on one point, the 24-point." width="400">
 </picture>
-<br><em><strong>Long Gammon</strong>: all fifteen start on the 24-point.</em>
+<br><em><strong>Long Gammon</strong>: all fifteen start on the 24-point.</em><br><em><strong>Long Gammon</strong>：15個すべてが24ポイントから始まります。</em>
 </td>
 <td align="center" valign="top" width="50%">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/sugoroku/main/docs/images/hypergammon-desk-dark.webp">
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/sugoroku/main/docs/images/hypergammon-desk-light.webp" alt="A Hypergammon board at the start: three checkers each, on the 24, 23 and 22 points." width="400">
 </picture>
-<br><em><strong>Hypergammon</strong>: three checkers each.</em>
+<br><em><strong>Hypergammon</strong>: three checkers each.</em><br><em><strong>Hypergammon</strong>：駒は各3個です。</em>
 </td>
 </tr>
 <tr>
@@ -133,21 +154,21 @@ Each picture is a board drawn by `drawSugoroku`, taken from [the demo](https://j
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/sugoroku/main/docs/images/tabula-desk-dark.webp">
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/sugoroku/main/docs/images/tabula-desk-light.webp" alt="A Tabula board at the start: fifteen checkers on each side waiting on the bar, and the track empty, in a dark-themed board." width="400">
 </picture>
-<br><em><strong>Tabula</strong>: the Roman game, three dice, both sides one way round.</em>
+<br><em><strong>Tabula</strong>: the Roman game, three dice, both sides one way round.</em><br><em><strong>Tabula</strong>：古代ローマのゲーム。サイコロ3つで、両者は同じ向きに進みます。</em>
 </td>
 <td align="center" valign="top" width="50%">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/sugoroku/main/docs/images/backgammon-race-desk-dark.webp">
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/sugoroku/main/docs/images/backgammon-race-desk-light.webp" alt="A Backgammon Race board at the start: all fifteen checkers of both sides on the bar, none yet on the points." width="400">
 </picture>
-<br><em><strong>Backgammon Race</strong>: every checker enters from the bar.</em>
+<br><em><strong>Backgammon Race</strong>: every checker enters from the bar.</em><br><em><strong>Backgammon Race</strong>：すべての駒がバーから入ります。</em>
 </td>
 </tr>
 </table>
 
-## Use it in your project
+## Use it in your project / プロジェクトで使う
 
-### Install under another name
+### Install under another name / 別の名前でインストールする
 
 ```sh
 npm install backgammon@npm:@johnmorrisdotca/sugoroku
@@ -158,7 +179,7 @@ import { settingsFor } from "backgammon";
 console.log(settingsFor("backgammon").variant);
 ```
 
-### Install
+### Install / インストール
 
 ```sh
 npm install @johnmorrisdotca/sugoroku
@@ -174,15 +195,21 @@ yarn add @johnmorrisdotca/sugoroku
 
 A page with no bundler loads the board as a tag from a CDN, naming the major version so that a release that changes what you use is one you choose:
 
+バンドラーを使わないページでは、CDN からタグとして盤面を読み込みます。メジャーバージョンを指定するので、使っている部分が変わるリリースは自分で選んで取り込めます。
+
 ```html
 <script type="module" src="https://cdn.jsdelivr.net/npm/@johnmorrisdotca/sugoroku@1/dist/element-define.js"></script>
 ```
 
 Sugoroku is three things, each usable without the others: **the rules** (a position, a game, a match, text records, dice and the computer, as plain functions), **the drawing** (SVG text), and **the page** (a mounted board or a tag). The table at the end of [API](#api) says which entry holds which.
 
-### 1. The API alone, on a server
+Sugoroku は3つの部分からなり、それぞれ単独で使えます。**規則**（局面、ゲーム、試合、文字の記録、サイコロ、コンピューターを扱う関数）、**描画**（SVG のテキスト）、**ページ**（置いた盤面またはタグ）です。どのエントリーに何があるかは [API](#api) の表をご覧ください。
+
+### 1. The API alone, on a server / 1. サーバーで API だけを使う
 
 A server that wants to be sure what was played takes the record the board keeps and replays it:
+
+何が指されたかを確かめたいサーバーは、盤面が残した記録を受け取って再生します。
 
 ```ts no-check
 import { replayRecord } from "@johnmorrisdotca/sugoroku";
@@ -195,7 +222,9 @@ replayed.match.winner;
 
 Importing the main entry on a server is safe: it touches no page.
 
-### 2. One tag, no bundler
+メインのエントリーはページに触れないので、サーバーで読み込んでも安全です。
+
+### 2. One tag, no bundler / 2. タグ1つ、バンドラーなし
 
 ```html
 <script type="module" src="https://cdn.jsdelivr.net/npm/@johnmorrisdotca/sugoroku@1/dist/element-define.js"></script>
@@ -205,9 +234,11 @@ Importing the main entry on a server is safe: it touches no page.
 </script>
 ```
 
-### 3. A bundler, and a framework
+### 3. A bundler, and a framework / 3. バンドラーとフレームワーク
 
 `import "@johnmorrisdotca/sugoroku/element/define"` once, in code that runs in the browser, and `<sugoroku-board>` is a tag like any other. The tag draws itself in the page's own DOM, so the page's CSS reaches it. Its attributes are read again when they change (a change to the variant or the rules starts a new match), and it speaks through DOM events (`sugoroku-roll`, `sugoroku-move`, `sugoroku-turn`, `sugoroku-cube`, `sugoroku-end`) that carry a `detail`.
+
+ブラウザーで動くコードで `import "@johnmorrisdotca/sugoroku/element/define"` を一度実行すると、`<sugoroku-board>` をほかのタグと同じように使えます。タグはページ自身の DOM に描くので、ページの CSS が届きます。属性が変わると読み直し（種類や規則を変えると新しい試合になります）、`detail` を持つ DOM イベント（`sugoroku-roll`、`sugoroku-move`、`sugoroku-turn`、`sugoroku-cube`、`sugoroku-end`）で知らせます。
 
 ```jsx
 // React 19
@@ -268,29 +299,23 @@ export class Table {
 
 In Next.js or any server-rendering framework, import the define entry from a client component, so the tag is defined in the browser. Or skip the tag and call `mountSugoroku(element, options)` from `@johnmorrisdotca/sugoroku/play` in an effect: the handle it returns has `destroy()`.
 
+Next.js などサーバーで描画するフレームワークでは、クライアントコンポーネントから define のエントリーを読み込み、タグがブラウザーで定義されるようにします。タグを使わず、effect の中で `@johnmorrisdotca/sugoroku/play` の `mountSugoroku(element, options)` を呼ぶ方法もあります。返されるハンドルには `destroy()` があります。
+
 These recipes are written to the tag's documented attributes and events; they are not built from the packed tarball by this repository's tests, which play the tag in a bare page in Chromium and WebKit.
 
-### What a developer gets
+これらの例は、文書に書かれたタグの属性とイベントに合わせて書いています。このリポジトリのテストは、パックした配布物からこれらを組み立てるのではなく、素のページに置いたタグを Chromium と WebKit で操作します。
 
-- **Typed results**, with a doc comment on every export. Every function is pure and returns new values; the recorder and the mounted board are the two things that keep state.
-- **No dependencies.** ES modules, an entry per concern, and `sideEffects` set so that only the define entry has an effect.
-- **Where it runs.** See [Browser support](#browser-support).
-
-The cookbook, with the output of each example, is under [Examples](#examples).
-
-### Embed builder
-
-[Build a playable board or position](https://johnmorrisdotca.github.io/sugoroku/builder.html) and copy its embed code. The board adds `size` (small/medium/large), pixel `width`, spoken `label` and host `options`. Attributes reflect to properties; `game`, `match` and all board methods remain. `beaver` assignment changes the rule while `beaver()` retains its action.
-
-`<sugoroku-position position="4HPwATDgc/ABMA" turn="white" size="small">` shows a GNU position ID or JSON position. Its structured `value`, drawing `options`, custom tags and all host formats are described in [the embed guide](docs/embeds.md).
-
-## Examples
+## Examples / 使用例
 
 Every TypeScript and JavaScript block that can run is type-checked against the built package and run by `pnpm test:readme`, so the output after `// →` is what the code prints. The rules need no page and no network, so most of these run under Node.
 
-### A page with nothing else
+実行できる TypeScript と JavaScript のブロックは、`pnpm test:readme` でビルドしたパッケージに対して型を確かめてから実行します。`// →` の後は、コードが表示する内容です。規則はページもネットワークも要らないので、ほとんどは Node で動きます。
+
+### A page with nothing else / ほかに何もないページ
 
 Save this as a file and open it: one script and one tag. The board is the whole game, a match against the computer, played by touch or mouse:
+
+ファイルに保存して開くだけです。スクリプト1つとタグ1つで、盤面がゲーム全体になります。タッチやマウスでコンピューターと試合ができます。
 
 ```html
 <!doctype html>
@@ -301,9 +326,11 @@ Save this as a file and open it: one script and one tag. The board is the whole 
 <sugoroku-board variant="nackgammon" points="5" cube gammons black="strong" seed="2026"></sugoroku-board>
 ```
 
-### Every play of a roll
+### Every play of a roll / 出た目で指せる手をすべて調べる
 
 `legalPlaysOf(game)` lists every different play of the dice in hand, so a board never has to know a rule; `formatPlay` writes one in standard notation. Here, after the opening throw of a 3 and a 2:
+
+`legalPlaysOf(game)` は手元の目で指せる手をすべて挙げるので、盤面側が規則を知る必要はありません。`formatPlay` は手を標準の表記にします。次は、最初に3と2が出た場合です。
 
 ```ts
 import { formatPlay, legalPlaysOf, newGame, openingFrom, rollOpening, seededDice, settingsFor } from "@johnmorrisdotca/sugoroku";
@@ -317,9 +344,11 @@ console.log(plays.length);                             // → 17
 console.log(plays.slice(0, 3).map((play) => formatPlay(play.moves)));   // → [ '24/21 24/22', '24/21 13/11', '24/21 8/6' ]
 ```
 
-### The computer, at four strengths
+### The computer, at four strengths / 4段階の強さのコンピューター
 
 The four strengths are written for this package, and none of it is GPL. The same position, the same roll, and what each would play:
+
+4段階の強さはこのパッケージ用に書いたもので、GPL のコードはありません。同じ局面、同じ目で、それぞれが指す手は次のとおりです。
 
 ```ts
 import { choosePlay, formatPlay, newGame, openingFrom, rollOpening, seededDice, settingsFor, STRENGTHS } from "@johnmorrisdotca/sugoroku";
@@ -333,22 +362,11 @@ for (const strength of STRENGTHS) console.log(strength, formatPlay(choosePlay(ga
 // → strong 13/10/8
 ```
 
-### Does the computer want the cube?
-
-`wantsToDouble` and `chanceOfWinning` are the computer's cube: where the sides are in contact, it doubles at 70 percent. At the start of a game it does not:
-
-```ts
-import { chanceOfWinning, newGame, openingFrom, rollOpening, seededDice, settingsFor, wantsToDouble } from "@johnmorrisdotca/sugoroku";
-
-let game = newGame(settingsFor("backgammon", { points: 3, cube: true }));
-game = rollOpening(game, openingFrom(seededDice(2026)));
-console.log(wantsToDouble(game, { strength: "strong" }));              // → false
-console.log(chanceOfWinning(game, "white").toFixed(2));                // → 0.56
-```
-
-### Write a record, and replay it on a server
+### Write a record, and replay it on a server / 記録を書き、サーバーで再生する
 
 A server that wants to be sure what was played takes the record the board keeps and replays it against the rules. `GameRecorder` writes one as a game is played; `replayRecord` checks every move, every double and every score, and the dice against the seed:
+
+何が指されたかを確かめたいサーバーは、盤面が残す記録を受け取り、規則に沿って再生します。`GameRecorder` は遊びながら記録を書きます。`replayRecord` はすべての手、ダブル、得点と、シードに対する目を確かめます。
 
 ```ts
 import { choosePlay, GameRecorder, newGame, openingFrom, replayRecord, rollOpening, seededDice, settingsFor } from "@johnmorrisdotca/sugoroku";
@@ -367,78 +385,11 @@ const replayed = replayRecord(record);
 console.log(replayed.ok, replayed.ok && replayed.current?.phase);      // → true before-roll
 ```
 
-### Refuse a record that was changed
-
-A move the rules do not allow, or an opening throw that is not the seed's, is found at its line:
-
-```ts
-import { replayRecord } from "@johnmorrisdotca/sugoroku";
-
-const record = `sugoroku 1
-variant backgammon
-points 3
-cube on
-crawford on
-jacoby off
-beaver off
-gammons on
-seed 2026
-game 1
-open 3 2
-white 32: 13/10/8
-`;
-const illegal = replayRecord(record.replace("13/10/8", "24/20 13/11"));
-console.log(illegal.ok, !illegal.ok && illegal.line, !illegal.ok && illegal.reason);
-// → false 12 "24/20 13/11" is not a legal play of 32
-const changed = replayRecord(record.replace("open 3 2", "open 6 1"));
-console.log(changed.ok, !changed.ok && changed.reason);                // → false the opening throw is not the seed's
-```
-
-### Notation, and a position ID
-
-Plays read and write as standard notation (`24/18 13/11`, `bar/22*`, `6/off`), and the standard board's position has the 14-character ID the GNU Backgammon manual gives it:
-
-```ts
-import { formatPlay, newGame, openingFrom, parsePlay, positionId, rollOpening, seededDice, settingsFor, VARIANTS } from "@johnmorrisdotca/sugoroku";
-
-let game = newGame(settingsFor("backgammon"));
-console.log(positionId(game.position, "white"));                                         // → 4HPwATDgc/ABMA
-game = rollOpening(game, openingFrom(seededDice(2026)));
-const play = parsePlay(VARIANTS.backgammon, game.position, game.turn!, [3, 2], "24/21 13/11");
-console.log(play && formatPlay(play));                                          // → 24/21 13/11
-console.log(parsePlay(VARIANTS.backgammon, game.position, game.turn!, [3, 2], "24/20 13/11"));   // → null: not a play of 3 and 2
-```
-
-### The names of the two old sites
-
-The names that ItsYourTurn and GoldToken printed are `PRESETS`, each a variant with its rules:
-
-```ts
-import { PRESETS, presetByName, settingsFor, VARIANT_KEYS, VARIANTS } from "@johnmorrisdotca/sugoroku";
-
-console.log(VARIANT_KEYS.length, PRESETS.length);                       // → 7 22
-const preset = presetByName("Pro Backgammon-9");
-console.log(preset?.key, preset?.variant, preset?.rules.points);        // → backgammon-9 backgammon 9
-console.log(VARIANTS.tabula.dice);                                      // → 3
-console.log(settingsFor("hypergammon", { points: 3, cube: true, gammons: true }).rules.points);   // → 3
-```
-
-### The board as an image
-
-`drawSugoroku` returns SVG text: a server that only checks a game never loads it, and a page can put it anywhere an image goes:
-
-```ts
-import { drawSugoroku } from "@johnmorrisdotca/sugoroku/draw";
-import { newGame, settingsFor } from "@johnmorrisdotca/sugoroku";
-
-const game = newGame(settingsFor("backgammon"));
-const svg = drawSugoroku(game.position, { variant: "backgammon", numbers: true, board: "wood", style: true });
-console.log(svg.startsWith("<svg"), svg.includes("class=\"sugoroku\""));    // → true true
-```
-
-### Mount a board, and listen
+### Mount a board, and listen / 盤面を置いてイベントを受け取る
 
 `mountSugoroku` is the tag as a function call; it keeps the match, the cube, undo and a record for you, and says what happens as events:
+
+`mountSugoroku` はタグと同じものを関数で呼び出します。試合、キューブ、手の取り消し、記録を管理し、起きたことをイベントで知らせます。
 
 ```ts no-run
 import { mountSugoroku } from "@johnmorrisdotca/sugoroku/play";
@@ -455,24 +406,11 @@ element.addEventListener("sugoroku-turn", (event) => console.log((event as Custo
 element.addEventListener("sugoroku-end", () => fetch("/matches", { method: "POST", body: board.record() }));
 ```
 
-### Dice from your own server
+### A look of your own / 独自の見た目
 
-With `dice: "host"` the board asks the page for its dice instead of rolling, so a server can be the one that throws them:
+Every colour is a CSS variable on `.sugoroku`, set by the page (the table is in the [theming guide](docs/guides/theming.md)); a named board (`board: "wood"`) and a set of checkers (`checkers: "contrast"`) come with the package:
 
-```ts no-run
-import { mountSugoroku } from "@johnmorrisdotca/sugoroku/play";
-
-const element = document.getElementById("board")!;
-const board = mountSugoroku(element, { variant: "backgammon", dice: "host" });
-element.addEventListener("sugoroku-need-dice", async () => {
-  const { dice } = await (await fetch("/roll")).json();
-  board.roll(dice);                       // for example [3, 1]
-});
-```
-
-### A look of your own
-
-Every colour is a CSS variable on `.sugoroku`, set by the page (the table is under [Theming](#theming)); a named board (`board: "wood"`) and a set of checkers (`checkers: "contrast"`) come with the package:
+色はすべて `.sugoroku` の CSS 変数で、ページから指定できます（一覧は[見た目の設定のガイド](docs/guides/theming.md)）。名前付きの盤（`board: "wood"`）と駒の組（`checkers: "contrast"`）もパッケージに含まれます。
 
 ```css
 sugoroku-board .sugoroku {
@@ -481,314 +419,42 @@ sugoroku-board .sugoroku {
 }
 ```
 
-## The variants
+### Guides / ガイド
 
-Each is a row of settings: how many checkers, where they start, how many dice, how doubles
-play, which way each side goes round, what wins. The engine reads the row and never the
-variant's name.
-
-| Variant (`key`) | The game |
+| Guide / ガイド | What it covers / 内容 |
 | --- | --- |
-| `backgammon` | The classic: fifteen checkers each, two dice, bear off first. |
-| `backgammon-race` | All fifteen checkers start off the board, on the bar, and are entered with the dice as the game goes. Hits still happen. |
-| `anti-backgammon` | The same board played to lose: whoever bears off every checker first loses. A game of 500 turns each is a draw. |
-| `nackgammon` | Four back checkers each instead of two, for a longer game. |
-| `long-gammon` | All fifteen checkers start on the 24-point. |
-| `hypergammon` | Three checkers each, on the 24, 23 and 22 points. |
-| `tabula` | The Roman game: three dice, no special doubles, both sides entering the same way round the same track. |
-
-On top of a variant go the rules a name adds: the match length, the cube, the Crawford rule,
-gammons. The names the two sites printed are `PRESETS` (`presetByName("Pro Backgammon-9")`),
-each a variant with its rules. How every name was read, with the pages it was read from and
-where those were unclear, is in [docs/VARIANTS.md](docs/VARIANTS.md).
-
-```ts
-import { PRESETS, presetByName, settingsFor, VARIANTS } from "@johnmorrisdotca/sugoroku";
-
-presetByName("Nackgammon (5 Point)");    // { key: "nackgammon-5", variant: "nackgammon", rules: { points: 5, cube: true, … } }
-settingsFor("hypergammon", { points: 3, cube: true, gammons: true });   // a variant and its rules, checked
-VARIANTS.tabula.dice;                    // 3
-```
-
-## The rules
-
-A position is plain data: for each side, how many checkers stand on each of its own points
-(own point 1 is the one nearest bearing off, 24 the farthest, whichever way the board is
-drawn), on the bar, still to enter, and borne off. Nothing is ever changed: every function
-returns a new value.
-
-- **A turn.** `legalPlays(spec, position, side, roll)` is every different turn the rules
-  allow: both dice if both can be played, otherwise the larger if only one can, doubles four
-  times, entry from the bar first, hitting, blots, and bearing off by the exact die or, with
-  nothing on a higher point, a larger one. It is held to a plain brute-force search on
-  thousands of positions of every variant.
-- **A game.** `newGame`, `rollOpening`, `rollDice`, `playMove` (one checker, one die, so a
-  page can take them one at a time), `undoMove`, `endTurn`; the cube with `canDouble`,
-  `offerDouble`, `takeDouble`, `dropDouble`, `beaverDouble`; `concede` and `agreeDraw`.
-  `legalMoves(game)` is what may be played next in a turn that is half played.
-- **A match.** `newMatch`, `startGame`, `finishGame`: the score, the Crawford game, the end.
-
-### Match play and the cube
-
-- **Scoring:** a win is 1, a gammon (the other side has borne off nothing) 2 and a
-  backgammon (and it still has a checker on the bar or in the winner's home board) 3, times
-  the cube, when the rules count gammons.
-- **The cube** is doubled by a side at the start of its turn, before it rolls, when it is in
-  the middle or that side holds it; taken, it goes to the side that took it at twice the
-  value; dropped, the side that doubled wins the value it showed before. It stops at 64 and
-  is not in play in a one-point game.
-- **Crawford:** the game after a side first comes within a point of winning the match is
-  played without the cube, and there is one per match (`crawford: false` turns it off).
-- **Dead cube:** when the cube shows enough for either side to win the match, nobody may
-  turn it (`cubeIsDead`).
-- **Jacoby** (money play, `points: 0`): gammons and backgammons score only if the cube was
-  turned. **Beavers** (money play): a side that is doubled may redouble at once and keep the
-  cube; the other side takes it or drops. Both are off by default.
-- **Money play** is `points: 0`: games go on one after another, each scored alone.
-
-```ts
-import { finishGame, newMatch, settingsFor, startGame } from "@johnmorrisdotca/sugoroku";
-
-let match = newMatch(settingsFor("backgammon", { points: 5, cube: true, gammons: true }));
-const game = startGame(match);          // a game with the match's score, and the cube unless it is the Crawford game
-// …play it, then:
-// match = finishGame(match, game.result);   // match.score, match.crawfordNext, match.over, match.winner
-```
-
-## Games as text
-
-A game, or a match, is written as plain lines that a server can store, and **replayed against
-the rules** to be sure every move was legal, every double allowed and every score right.
-
-```text
-sugoroku 1
-variant backgammon
-points 5
-cube on
-seed 2026
-game 1
-open 3 2
-white 32: 24/21 13/11
-black 41: 24/23 13/9
-black doubles
-white takes
-white 55: 13/8(2) 6/1(2)
-result … 
-```
-
-- A turn is the side, the dice **as thrown**, and the play in standard notation: `24/18
-  13/11`, `bar/22*` (a star for a hit), `6/off`, a checker that plays both dice as `24/20/18`
-  or as `24/18`, equal moves as `13/11(2)`, and `-` for a turn in which nothing could be
-  played. `formatPlay` writes it and `parsePlay` reads it back, checking it is legal.
-- **`replayRecord(text)`** gives `{ ok: true, match, games, current }` or `{ ok: false, line,
-  reason }`: every game's result and the match's score are *worked out*, and a `result` line
-  is only checked against them. A record that ends part way replays to a game in play.
-- **A seed** in the record holds the dice to `seededDice(seed)`: the dice must be exactly
-  those, in the order the game asks for them (the opening throw, then each roll), so a
-  server can tell dice the game was given from dice somebody made up.
-- `GameRecorder` writes a record as a game is played; the playable board keeps one for you.
-- **Positions** as text for any variant (`formatPosition`, `parsePosition`), and **position
-  IDs** (`positionId`, `positionFromId`) in the 14-character form that the GNU Backgammon
-  manual describes for the standard board: its starting position is `4HPwATDgc/ABMA`, the
-  manual's own example, and the test holds it to that; the order of the two sides in other
-  positions (the side not on roll first) follows the manual's description. Only the written format is used. An ID cannot hold checkers yet to enter or tracks that are
-  shared, so it is null for Backgammon Race and Tabula.
-
-## The computer
-
-Four strengths, none of them slow, written for this package; none of it is GPL.
-
-| Strength | What it does |
-| --- | --- |
-| `random` | Any legal play with equal chance. Never doubles; takes every double. |
-| `greedy` | The play that leaves the best position by the evaluation, looking no further. |
-| `careful` | Looks one turn ahead at its best four plays: for each of the other side's 21 rolls (56 for Tabula), the reply that side would like best, and what that leaves. |
-| `strong` | The same over its best ten plays. |
-
-The **evaluation** (`evaluate`) is a score in pips from a handful of rules of thumb: the race
-(with a little for checkers still to bear off), blots and how many of the 36 rolls hit them,
-points made in the home board and the outfield, a prime, an anchor in the other side's
-board, checkers on the bar, and stacks. Its weights are set by hand
-(`EVALUATION_WEIGHTS`) and may be changed per game. A game played to lose is judged the
-other way up.
-
-Measured on a laptop (Node 24, games from fixed seeds, colours alternating): `greedy` beat
-`random` in 200 of 200 games, and over 240 games each `careful` beat `greedy` 57% of the time
-and `strong` 55%: what one turn of lookahead buys at a game with dice this loud. A move takes
-a median of 0.1 ms, 37 ms for the slowest twentieth of `strong`'s, and no more than 71 ms: the
-lookahead is held to a budget (`budget`, 60 ms) after which it stops looking at further
-candidates, so a position of hundreds of plays, such as a double, stays well under a tenth of a second.
-
-**The cube** is simple and documented: in a race (the sides have passed one another) it uses
-the [Keith count](https://bkgm.com/articles/CubeHandlingInRaces/): each side's pips with a
-few for waste, a seventh more for the side on roll; double when that count is within 4 of the
-other's, redouble within 3, take when the doubler's is 2 or more above the taker's. Where the
-sides are still in contact (`careful` and `strong` only; `greedy` takes and never doubles
-there) the evaluation becomes a chance of winning (`winChance`) and it doubles at 70% and
-takes at 25%. It never beavers, and never doubles at Tabula or in a game played to lose.
-
-```ts no-check
-import { choosePlay, computerAction, stepComputer, wantsToDouble } from "@johnmorrisdotca/sugoroku";
-
-choosePlay(game, { strength: "careful" });       // { moves, position }: the rest of the turn, chosen
-computerAction(game, { strength: "strong" });    // what it would do next: throw, roll, double, play, end, take, drop
-stepComputer(game, dice);                        // does it, with dice from a source, and says what it did
-```
-
-## Drawing
-
-```ts no-check
-import { drawSugoroku, SUGOROKU_STYLE } from "@johnmorrisdotca/sugoroku/draw";
-
-const svg = drawSugoroku(game.position, {
-  variant: game.settings.variant,
-  dice: { side: "white", values: [3, 1] },
-  cube: { value: 2, owner: "black" },
-  numbers: true,
-  board: "wood",
-});
-```
-
-`drawSugoroku` returns SVG text: the points, the checkers stacked on them (five, and a count
-on the fifth when there are more), the bar, the trays where borne-off checkers lie, the
-dice and the doubling cube. It is a separate entry, so a server that only checks a game never
-loads it. Put `SUGOROKU_STYLE` in the page once (or give `style: true` to put it inside the
-drawing, so it stands alone as an image).
-
-- **Options:** `view` (whose home board is at the bottom), `home` (which end the trays are
-  at, `left` or `right`), `orientation` (`landscape`, or `portrait`, which stands the board up:
-  the better shape for a phone), `numbers` on the points, `theme` (`auto`, `light`, `dark`),
-  a named `board` (`green`, `blue`, `red`, `black`, `wood`) and `checkers` (`classic`,
-  `red-and-white`, `gold-and-blue`, `contrast`), and any single `colours` (every colour is a
-  custom property such as `--sg-felt`, so a page can set them in its own style).
-- **The box is steady.** It is the same size whatever is on the board, with or without dice,
-  and a board with no cube has no rail for it, so a page never shifts as the game goes on.
-- **Nothing on it can be selected, dragged or double-tapped** (`user-select: none`), and
-  everything is drawn in code: no images, no fonts, no script in the drawing.
-- Every point, bar and tray carries `data-board`, `data-bar` or `data-tray` for a page to
-  listen on, and `highlight` marks the checker picked up and where it may go.
-- No branding of any kind: a site chooses its own colours.
-
-## Playing in a page
-
-```ts no-check
-import { mountSugoroku } from "@johnmorrisdotca/sugoroku/play";
-
-const board = mountSugoroku(element, {
-  variant: "nackgammon",
-  rules: { points: 5, cube: true, gammons: true },
-  computer: { black: "strong" },        // either side, or both, or neither
-  seed: 2026,                           // the dice from a seed; left out, random
-});
-element.addEventListener("sugoroku-turn", (event) => console.log(event.detail.notation));
-```
-
-Tap a checker and then a point (the places it may go light up), or drag it there. A turn may
-be undone move by move until Done. The cube is offered, taken and dropped with buttons. The
-computer plays either side. Words are in English, Japanese and French and follow the page's `lang`.
-
-- **Dice** are rolled by a button, or (`dice: "host"`) given by the page: it hears
-  `sugoroku-need-dice` and answers with `board.roll([3, 1])`.
-- **Events**, on the element and as callbacks: `sugoroku-roll`, `sugoroku-move`,
-  `sugoroku-turn`, `sugoroku-cube` and `sugoroku-end`, each with a `detail` of the side, the
-  game, the match and what happened (notation and all). `board.record()` is the match so far as
-  a record a server can replay.
-- **Sounds** (`sound: true`): a checker set down or hit, the dice and the cube turning, as short
-  CC0 clips from Kenney's Casino Audio pack in the package's `sounds/` folder; give
-  `sound: { dice: "/my/dice.wav" }` to serve your own.
-- **The box is steady**, the three buttons keep one size and place, and the board stands up in
-  a narrow page (`orientation: "auto"`).
-- A board is also a **tag**, `<sugoroku-board>` (`@johnmorrisdotca/sugoroku/element/define`),
-  with the options as attributes: `variant`, `points`, `cube`, `crawford`, `jacoby`, `beaver`,
-  `gammons`, `preset`, `seed`, `dice`, `white` and `black` (a strength for a side the computer
-  plays), `board`, `checkers`, `theme`, `home`, `view`, `numbers`, `orientation`, `controls`,
-  `drag`, `auto-end`, `sound`, `computer-delay` and `lang`; and the board's methods. The class
-  alone is `@johnmorrisdotca/sugoroku/element`.
+| [Variants and rules / 種類とルール](docs/guides/rules-reference.md) | The seven variants, how a turn is made, match play and the cube.<br>7種類のゲーム、手番の進め方、試合とキューブを説明します。 |
+| [Games as text / 文字で残すゲーム](docs/guides/text-format.md) | Records that a server replays, seeds and position IDs.<br>サーバーで再生する記録、シード、局面 ID を説明します。 |
+| [The computer / コンピューター](docs/guides/computer-player.md) | The four strengths, the evaluation, measurements and the cube.<br>4段階の強さ、評価、測定結果、キューブの判断を説明します。 |
+| [Drawing and playing / 描画とプレイ](docs/guides/board-reference.md) | Drawing options, the mounted board, events, sounds and the tag's attributes.<br>描画のオプション、置く盤面、イベント、効果音、タグの属性を説明します。 |
+| [More examples / その他の使用例](docs/guides/more-examples.md) | The cube, a changed record, notation, the old sites' names, images and server dice.<br>キューブ、書き換えた記録、表記、古いサイトの名前、画像化、サーバーのサイコロの例です。 |
+| [API summary / API の概要](docs/guides/api-summary.md) | Every export and what it does.<br>すべてのエクスポートとその内容です。 |
+| [Accessibility / アクセシビリティ](docs/guides/accessibility.md) | What the mounted board and the tag do, and where they fall short.<br>置いた盤面とタグができることと、足りない点を説明します。 |
+| [Theming / 見た目の設定](docs/guides/theming.md) | Every colour property with its light and dark values.<br>すべての色のプロパティと、明暗それぞれの値です。 |
 
 ## API
 
 The [documentation](https://johnmorrisdotca.github.io/sugoroku/docs/) has paired guides, search and checked examples; the [API index](https://johnmorrisdotca.github.io/sugoroku/api.html) has the export anchors.
 
-| Export | What it does |
+[ドキュメント](https://johnmorrisdotca.github.io/sugoroku/docs/)には2言語のガイド、検索、確認済みの例があります。[API の索引](https://johnmorrisdotca.github.io/sugoroku/api.html)には各エクスポートへのリンクがあります。
+
+Every export is listed, with what it does, in the [API summary](docs/guides/api-summary.md).
+
+すべてのエクスポートとその内容は [API の概要](docs/guides/api-summary.md) にあります。
+
+| Import / インポート | What it holds / 内容 |
 | --- | --- |
-| `otherSide(side)`, `sideIndex(side)`, `SIDES` | the two sides, `white` and `black`, and where a side's counts are kept |
-| `VARIANTS`, `VARIANT_KEYS`, `variantSpec(key)`, `isVariantKey(value)` | the variants as rows of settings, their keys, and the row for a key |
-| `startCounts(spec)`, `startReserve(spec)` | where a variant's checkers start, and how many start off the board |
-| `settingsFor(variant, rules)`, `resolveRules(rules, spec)`, `rulesProblems(rules, spec)`, `DEFAULT_RULES`, `CUBE_LIMIT` | a variant and its rules, filled in and checked |
-| `PRESETS`, `presetByName(name)`, `presetByKey(key)` | the names ItsYourTurn and GoldToken printed, each as a variant with rules |
-| `cubeInPlay(rules, crawfordGame)` | whether the cube is in play in a game of a match |
-| `startPosition(spec)`, `positionKey(position)`, `withCounts(position, changes)` | a variant's starting position, a position as a string, and a copy with counts changed |
-| `pipCount`, `countAt`, `opponentAt`, `onBoard`, `inPlay`, `checkersOf`, `allHome`, `inContact` | counting a position: pips, checkers, whether every checker is home, whether the sides can still hit |
-| `mirrorPoint(spec, own)`, `boardPoint(spec, side, own)` | which point of the other side's numbering, and of the board, a side's own point is |
-| `movesOfDie(spec, position, side, die)`, `applyMove(spec, position, side, move)` | every move of one die, and a position after a move |
-| `legalPlays(spec, position, side, roll)`, `diceMustPlay`, `diceToPlay`, `canPlayAll`, `nextMoves`, `playMoves` | whole turns: every different play of a roll, which dice must be played, and what may be played next |
-| `newGame(settings, options)`, `rollOpening(game, throws)`, `rollDice(game, dice)` | a game, the opening throw, and a roll |
-| `legalMoves(game)`, `legalPlaysOf(game)`, `playMove(game, step)`, `undoMove`, `restartTurn`, `playTurn(game, moves)`, `endTurn`, `turnIsPlayed` | making a turn, a move at a time or whole |
-| `canDouble`, `offerDouble`, `takeDouble`, `dropDouble`, `canBeaver`, `beaverDouble`, `cubeIsDead` | the doubling cube |
-| `concede(game, side, kind)`, `concedeKind`, `agreeDraw`, `winKind`, `multiplierOf` | giving up, drawing, and what a win is worth |
-| `newMatch(settings)`, `startGame(match)`, `finishGame(match, result)`, `pointsToGo(match, side)` | a match: the score, the Crawford game, the end |
-| `seededDice(seed)`, `randomDice()`, `rollFrom(source, count)`, `openingFrom(source)`, `seededRandom(seed)`, `hashSeed(seed)` | dice and random numbers: the same seed gives the same dice everywhere |
-| `formatMove`, `formatPlay`, `parseHops`, `parsePlay` | moves as text in standard notation, and back |
-| `formatPosition`, `parsePosition` | a position as text, for any variant |
-| `positionId(position, onRoll)`, `positionFromId(id, onRoll, checkers)` | the 14-character position ID of the standard board |
-| `formatRecordHeader`, `formatOpening`, `formatTurn`, `formatResult`, `GameRecorder`, `replayRecord(text)` | games as text, and checking them against the rules and the seed |
-| `choosePlay(game, options)`, `computerAction(game, options)`, `stepComputer(game, dice, options)`, `sideToAct(game)` | the computer's play and what it does next |
-| `wantsToDouble(game, options)`, `wantsToTake(game, options)`, `chanceOfWinning(game, side)` | the computer's cube |
-| `evaluate`, `evaluateFor`, `winChance`, `keithCount`, `EVALUATION_WEIGHTS` | the evaluation behind it |
-| `drawSugoroku(position, options)`, `colourStyle`, `colourProperty`, `boardSize` | the board as SVG text (`@johnmorrisdotca/sugoroku/draw`) |
-| `mountSugoroku(host, options)`, `ensureSugorokuPlayStyle`, `sugorokuSay`, `sugorokuLanguageOf`, `createSounds`, `packagedSounds` | a board to play, its style, its words and its sounds (`@johnmorrisdotca/sugoroku/play`) |
+| `@johnmorrisdotca/sugoroku` | the rules, the cube, matches, text formats, dice and the computer<br>規則、キューブ、試合、文字の形式、サイコロ、コンピューター |
+| `@johnmorrisdotca/sugoroku/draw` | the drawing, its style and its colours<br>描画、そのスタイルと色 |
+| `@johnmorrisdotca/sugoroku/play` | the playable board, with its words and sounds<br>言葉と音を備えた遊べる盤面 |
+| `@johnmorrisdotca/sugoroku/element` | the `SugorokuBoard` class of the tag<br>タグの `SugorokuBoard` クラス |
+| `@johnmorrisdotca/sugoroku/element/define` | defines `<sugoroku-board>` on the page<br>ページに `<sugoroku-board>` を定義します |
 
-Constants: `SUGOROKU_STYLE`, `SUGOROKU_PLAY_STYLE`, `SUGOROKU_STRINGS`, `SUGOROKU_BOARDS`,
-`SUGOROKU_BOARD_NAMES`, `SUGOROKU_CHECKER_SETS`, `SUGOROKU_CHECKER_SET_NAMES`,
-`SUGOROKU_COLOUR_NAMES`, `MOST_DRAWN`, `STRENGTHS`, `RECORD_VERSION`, `BAR`, `POINTS`, `SIDES`.
-Every function is pure: it returns new values and never changes what it was given (the
-recorder and the mounted board are the two things that keep state). Everything is typed, and
-there are no dependencies. The generated [API reference](https://johnmorrisdotca.github.io/sugoroku/api.html) lists every export of every entry point with its signature.
+## Theming / 見た目の設定
 
-| Import | What it holds |
-| --- | --- |
-| `@johnmorrisdotca/sugoroku` | the rules, the cube, matches, text formats, dice and the computer |
-| `@johnmorrisdotca/sugoroku/draw` | the drawing, its style and its colours |
-| `@johnmorrisdotca/sugoroku/play` | the playable board, with its words and sounds |
-| `@johnmorrisdotca/sugoroku/element` | the `SugorokuBoard` class of the tag |
-| `@johnmorrisdotca/sugoroku/element/define` | defines `<sugoroku-board>` on the page |
+Every property, with what it colours and its light and dark values, is in the [theming guide](docs/guides/theming.md).
 
-## Theming
-
-The board is drawn in code and coloured by custom properties on `.sugoroku`; a page sets only the ones it wants different. The felt follows `--felt` if the page defines one, and the board follows the device's light or dark setting; `data-theme="light"` or `"dark"` on `<html>` (or on the board) forces one. Four of the properties, the points' two tones and the felt among them, are also set by a named `board` (`green`, `blue`, `red`, `black`, `wood`) and the checkers by a named `checkers` set (`classic`, `red-and-white`, `gold-and-blue`, `contrast`); any single colour is passed as `colours` and becomes the matching property.
-
-**The board** (`drawSugoroku`), custom properties on `.sugoroku`:
-
-| Property | What it colours | Light | Dark |
-| --- | --- | --- | --- |
-| `--sg-frame` | the wooden frame | `#5b3a1f` | `#2b1c0e` |
-| `--sg-felt` | the felt between the points | `var(--felt, #2f5d4a)` | `var(--felt, #1f4135)` |
-| `--sg-point-a` | every other point | `#e7d8b1` | `#bdad88` |
-| `--sg-point-b` | the points between them | `#8e3a2b` | `#6b2a1f` |
-| `--sg-bar` | the bar | `#4a2f19` | `#21160b` |
-| `--sg-tray` | the rails and the trays | `#24493a` | `#173026` |
-| `--sg-white` | the white checkers | `#f6f0df` | `#e9e3d0` |
-| `--sg-white-edge` | the white checkers' edge | `#b3a888` | `#9a9078` |
-| `--sg-black` | the black checkers | `#2b2724` | the same |
-| `--sg-black-edge` | the black checkers' edge | `#0d0b0a` | the same |
-| `--sg-number` | the numbers by the points | `#e8dcc0` | `#b9ae92` |
-| `--sg-selected` | the checker picked up | `#ffd23f` | the same |
-| `--sg-target` | where it may go | `#7fe3a1` | the same |
-| `--sg-die` | a die's face | `#fbf8f1` | `#e9e3d0` |
-| `--sg-pip` | a die's pips, and the count on a white stack | `#1f2320` | the same |
-| `--sg-cube` | the doubling cube's face | `#fbf8f1` | `#e9e3d0` |
-| `--sg-cube-ink` | the number on the cube | `#1f2320` | the same |
-
-**The playable board** (`mountSugoroku` and `<sugoroku-board>`) wears the board's properties, and six of its own on `.sugoroku-play`:
-
-| Property | What it colours | Light | Dark |
-| --- | --- | --- | --- |
-| `--sgp-ink` | text, and a primary button | `#1f2320` | `#ece8dc` |
-| `--sgp-muted` | the score line | `#62665f` | `#a09d93` |
-| `--sgp-rule` | borders | `#ddd6c6` | `#3a3d38` |
-| `--sgp-surface` | the buttons | `#fbf8f1` | `#1d201e` |
-| `--sgp-accent` | the glow on the button that wants pressing | `#b5452c` | `#ff8a6b` |
-| `--sgp-good` | the result, when the game is over | `#2f7a4f` | `#6fcf97` |
+すべてのプロパティと、色を付ける場所、明るい配色と暗い配色の値は、[見た目の設定のガイド](docs/guides/theming.md) にあります。
 
 ```css
 .sugoroku { --sg-point-b: #3b5b8e; --sg-selected: #ffffff; }
@@ -797,59 +463,70 @@ The board is drawn in code and coloured by custom properties on `.sugoroku`; a p
 
 Points, bar and trays carry `data-board`, `data-bar` and `data-tray` for a page to listen on; checkers carry `data-side`.
 
-## Limits
+ポイント、バー、トレーにはページでイベントを受ける `data-board`、`data-bar`、`data-tray` があり、駒には `data-side` があります。
+
+## Limits / 制限
 
 All of these are held by tests; the named ones are exported.
 
-| Limit | Value | Where |
+次の内容はすべてテストで固定しています。名前を挙げた定数はエクスポートされます。
+
+| Limit / 制限 | Value / 値 | Where / 参照 |
 | --- | --- | --- |
-| Variants | the keys of `VARIANT_KEYS` | the table under [The variants](#the-variants) |
-| A match | 0 (money play, game after game) or a whole number of points | `rulesProblems` says what else is refused |
-| What the cube shows | up to 64 | `CUBE_LIMIT` |
-| Checkers a side | 15, except Hypergammon's 3 | `variantSpec(key).checkers` |
-| Dice to a turn | 2, and 3 at Tabula | `variantSpec(key).dice` |
-| A game of Anti-Backgammon | a draw after 500 turns each | `variantSpec("anti-backgammon").drawAfter` |
-| Checkers drawn on a stack | 5, then a count on the fifth | `MOST_DRAWN` |
-| The computer's strengths | `random`, `greedy`, `careful`, `strong` | `STRENGTHS` |
-| The computer's look-ahead | its best 4 plays (`careful`) or 10 (`strong`), stopping after 60 ms | the `budget` option of `choosePlay` |
-| A position ID | 14 characters, for the standard board; null for Backgammon Race and Tabula | `positionId` |
-| A record | starts with `sugoroku 1` | `RECORD_VERSION` |
+| Variants<br>種類 | the keys of `VARIANT_KEYS`<br>`VARIANT_KEYS` のキー | the table under [The variants](docs/guides/rules-reference.md)<br>[ゲームの種類](docs/guides/rules-reference.md)の表 |
+| A match<br>試合 | 0 (money play, game after game) or a whole number of points<br>0（マネープレイで続けて遊ぶ）か、整数のポイント | `rulesProblems` says what else is refused<br>ほかに拒む値は `rulesProblems` が示します |
+| What the cube shows<br>キューブの値 | up to 64<br>64まで | `CUBE_LIMIT` |
+| Checkers a side<br>各側の駒 | 15, except Hypergammon's 3<br>15個。Hypergammon は3個 | `variantSpec(key).checkers` |
+| Dice to a turn<br>手番のサイコロ | 2, and 3 at Tabula<br>2つ。Tabula は3つ | `variantSpec(key).dice` |
+| A game of Anti-Backgammon<br>Anti-Backgammon の1ゲーム | a draw after 500 turns each<br>各500手番で引き分け | `variantSpec("anti-backgammon").drawAfter` |
+| Checkers drawn on a stack<br>積んで描く駒 | 5, then a count on the fifth<br>5個まで。5個目に数を表示 | `MOST_DRAWN` |
+| The computer's strengths<br>コンピューターの強さ | `random`, `greedy`, `careful`, `strong` | `STRENGTHS` |
+| The computer's look-ahead<br>コンピューターの先読み | its best 4 plays (`careful`) or 10 (`strong`), stopping after 60 ms<br>上位4手（`careful`）か10手（`strong`）で、60ミリ秒で打ち切り | the `budget` option of `choosePlay`<br>`choosePlay` の `budget` オプション |
+| A position ID<br>局面 ID | 14 characters, for the standard board; null for Backgammon Race and Tabula<br>標準の盤で14文字。Backgammon Race と Tabula は null | `positionId` |
+| A record<br>記録 | starts with `sugoroku 1`<br>`sugoroku 1` で始まります | `RECORD_VERSION` |
 
-## Accessibility
+## Accessibility / アクセシビリティ
 
-What is done, and what is not, in the mounted board and the tag:
+The mounted board is played by tap or drag, says in a line of text what is happening, and does not rely on colour alone. It has no keyboard play. The full list of what is done, and what is not, is in the [accessibility guide](docs/guides/accessibility.md).
 
-- **Tap or drag.** A checker is picked up with a tap and put down with a tap on a point, or dragged; no move needs a drag, and nothing needs two fingers or a double tap. A turn may be undone until Done. The cube
-- **The board says what is happening.** A line under the board says whose turn it is, what the dice are, and what is wanted next ("Your roll.", "Roll the dice: the higher die goes first."), and the score and cube are a line above it. The words follow the page's `lang`.
-- **Buttons are big.** The three buttons are one size whatever they say, each at least 48 pixels high.
-- **Not by colour alone.** The two sides differ in lightness, the cube and the dice show numbers, the checker picked up and the points it may go to are marked by a ring and a mark, and every point can carry its number (`numbers: true`).
-- **Motion.** Nothing on the board animates. Under reduced motion the computer answers at once instead of after 450 ms, and the board is steady in size, so a page does not shift as a game goes on.
-- **Contrast.** One of the four sets of checkers is `contrast`, and every colour is a CSS variable.
-- **Without a pointer.** The engine decides every legal play (`legalPlaysOf`) and writes it in notation (`formatPlay`), so a host can offer the plays as a list or a text box. A screen reader hears the board as a drawing with a status line beside it.
-- **Known to fall short.** No keyboard play on the mounted board; the Japanese words have not been read by a native reader ([Languages](#languages)).
+置いた盤面はタップかドラッグで遊び、状況を文章の行で伝え、色だけに頼りません。キーボードでは操作できません。できていることとできていないことの一覧は、[アクセシビリティのガイド](docs/guides/accessibility.md) にあります。
 
-## Browser support
+## Browser support / 対応ブラウザー
 
 Any browser with ES2020 modules, custom elements, Pointer Events, `ResizeObserver` and CSS `color-mix`: Chrome and Edge 111, Safari 16.2, Firefox 113. The element draws in the page's own DOM, with no shadow DOM. The demo is played in Chromium at a phone's width (with touch) and a desk's, and in WebKit at a phone's width; Firefox is not in that run. The rules, the formats and the computer need no DOM and run in Node 22 or later (CI tests 22 and 24); Deno and Bun are not tested. The sounds need `Audio` and are off unless asked for.
 
-## Languages
+ES2020 モジュール、カスタム要素、Pointer Events、`ResizeObserver`、CSS の `color-mix` に対応するブラウザーで動きます。Chrome と Edge 111、Safari 16.2、Firefox 113 以降です。要素は shadow DOM を使わず、ページ自身の DOM に描きます。デモは Chromium のスマートフォン幅（タッチ）とパソコン幅、WebKit のスマートフォン幅で操作して確かめます。Firefox は含みません。規則、形式、コンピューターは DOM が要らず、Node 22 以降で動きます（CI は22と24で確認）。Deno と Bun は確認していません。効果音には `Audio` が必要で、指定しない限り鳴りません。
+
+## Languages / 言語
 
 English, Japanese and French, chosen by the `lang` of the board's element or the page's (any `fr-*` tag is French), and followed when it changes. The board's words (`SUGOROKU_STRINGS`) are in all three. **Japanese and French: included; not yet reviewed by a native reader. Corrections welcome.** Every string of the board is listed beside its English in [docs/strings-ja.md](./docs/strings-ja.md) and [docs/strings-fr.md](./docs/strings-fr.md), and there is an [issue template](https://github.com/johnmorrisdotca/sugoroku/issues/new?template=fix-a-translation.md) for fixing one. Any other language is a table of your own. The notation is the standard one (`24/18 13/11`) in each.
 
-## Roadmap
+英語、日本語、フランス語があります。盤の要素かページの `lang` で選び（`fr-*` はすべてフランス語）、変わると追従します。盤の言葉（`SUGOROKU_STRINGS`）は3言語すべてにあります。**日本語とフランス語は収録済みですが、母語話者の確認はまだです。直しの提案を歓迎します。**盤の文言はすべて、英語と並べて [docs/strings-ja.md](./docs/strings-ja.md) と [docs/strings-fr.md](./docs/strings-fr.md) にあります。直すための [issue テンプレート](https://github.com/johnmorrisdotca/sugoroku/issues/new?template=fix-a-translation.md)もあります。ほかの言語は自分で表を用意して使えます。手の表記はどの言語でも標準のもの（`24/18 13/11`）です。
+
+## Roadmap / 今後の予定
 
 Not here yet, each welcome as an [issue](https://github.com/johnmorrisdotca/sugoroku/issues):
 
+次の機能はまだありません。どれも [issue](https://github.com/johnmorrisdotca/sugoroku/issues) で歓迎します。
+
 - Keyboard play. The board is played by touch and mouse; there are no key handlers yet.
+  <br>キーボード操作。今はタッチとマウスで遊びます。キー操作の処理はまだありません。
 - A command line: play a game between two computers and print it as text, replay a record, read a position ID.
+  <br>コマンドライン。コンピューター同士のゲームを文字で表示し、記録を再生し、局面 ID を読みます。
 
 Left out: play over a network (a record is plain text, so your own server can carry it), and anything played for stakes.
 
-## Architecture
+対象外：ネットワーク対戦（記録はただの文章なので、自分のサーバーで運べます）と、何かを賭ける遊び。
+
+## Architecture / 構成
 
 The layers (board, move, turn, game, match, record, drawing) are in the [architecture guide](docs/guides/architecture.md).
 
-## The name
+層（盤、手、手番、ゲーム、試合、記録、描画）は[構成ガイド](docs/guides/architecture.md)で説明しています。
+
+<a name="the-name"></a>
+
+## The name / 名前について
 
 *Sugoroku* (双六) is the Japanese name for backgammon, and the name of its Japanese cousin.
 *Ban-sugoroku* (盤双六, "board sugoroku") is a tables game of the backgammon family that
@@ -859,19 +536,27 @@ again in 754. 双六 is "double six", the highest throw of two dice. Today the w
 often means *e-sugoroku* (絵双六), the children's race game with a single die, which grew
 out of the older game; backgammon came back in the Meiji era as "Western sugoroku" (西洋双六).
 
+*Sugoroku*（双六）はバックギャモンを指す日本語の名前で、日本のよく似たゲームの名前でもあります。*盤双六*（ばんすごろく）はバックギャモンの仲間の盤上ゲームで、遅くとも7世紀までに中国から日本へ伝わり、奈良時代と平安時代を通じて貴族に遊ばれました。689年と754年には賭け事として禁じられています。双六は「六のぞろ目」、2つのサイコロで出る最も大きい目です。今では多くの場合、サイコロ1つで進む子どものゲーム*絵双六*を指します。これは古いゲームから生まれたもので、バックギャモンは明治時代に「西洋双六」として戻ってきました。
+
 This package is for the older game. The sources are
 [Sugoroku on Wikipedia](https://en.wikipedia.org/wiki/Sugoroku) and
 [すごろく on the Japanese Wikipedia](https://ja.wikipedia.org/wiki/%E3%81%99%E3%81%94%E3%82%8D%E3%81%8F); checked 2026-10-01.
 
-## Where it comes from, and where it is used
+このパッケージは古いほうのゲームを扱います。参照元は[英語版 Wikipedia の Sugoroku](https://en.wikipedia.org/wiki/Sugoroku) と[日本語版 Wikipedia のすごろく](https://ja.wikipedia.org/wiki/%E3%81%99%E3%81%94%E3%82%8D%E3%81%8F)です（2026-10-01に確認）。
+
+## Where it comes from, and where it is used / 作られた背景と使われている場所
 
 Sugoroku was made for [Itsutsu](https://itsutsu.com), a site for board games, puzzles, card games and dice games played at your own pace. The variants are the ones ItsYourTurn.com and GoldToken.com offered; [docs/VARIANTS.md](./docs/VARIANTS.md) says how each name was read and from which pages. The computer player, the evaluation and the cube are written for this package.
 
-### Used by
+Sugoroku は、ボードゲーム、パズル、カードゲーム、サイコロゲームを自分のペースで遊ぶサイト [Itsutsu](https://itsutsu.com) のために作りました。種類は ItsYourTurn.com と GoldToken.com が提供していたもので、各名前の読み方と参照ページは [docs/VARIANTS.md](./docs/VARIANTS.md) にあります。コンピューター、評価、キューブの判断はこのパッケージ用に書いたものです。
+
+### Used by / 利用例
 
 Nobody is listed yet. Using Sugoroku in something? Open an *Add my project* issue and we will add you.
 
-### The family
+掲載はまだありません。Sugoroku を使って何か作っていれば、*Add my project* の issue を開いてください。追加します。
+
+### The family / ファミリー
 
 <!-- family:start (made by kazoku-family-readme from @johnmorrisdotca/kazoku-ui/family-template; change that, not this) -->
 Sugoroku is one of forty-three packages, each made for the same site, each at
@@ -954,7 +639,7 @@ Sugoroku is one of forty-three packages, each made for the same site, each at
 **This package is Sugoroku.** The demos of all forty-three share one header and footer, so each links the rest.
 <!-- family:end -->
 
-## Development
+## Development / 開発
 
 ```sh
 pnpm install --frozen-lockfile
@@ -969,20 +654,30 @@ pnpm test:readme    # type-check and run the README's examples
 pnpm screenshots:readme   # retake the README's pictures into docs/images
 ```
 
+`pnpm check` checks the code and the coverage floors; `pnpm test:demo` checks the screens and accessibility.
+
 `pnpm check` でコードとカバレッジ下限、`pnpm test:demo` で画面とアクセシビリティを検証します。
 
-## Contributing
+## Contributing / 参加する
 
-See [CONTRIBUTING.md](./CONTRIBUTING.md). The commands are under [Development](#development).
+See [CONTRIBUTING.md](./CONTRIBUTING.md). The commands are under [Development](#development--開発).
+
+[CONTRIBUTING.md](./CONTRIBUTING.md) をご覧ください。コマンドは[開発](#development--開発)にあります。
 
 Please follow the [code of conduct](./CODE_OF_CONDUCT.md). A record that makes the replay or the computer run for long, or markup that gets out of the drawing, is for the [security policy](./SECURITY.md).
 
-## Changes
+[行動規範](./CODE_OF_CONDUCT.md)を守ってください。再生やコンピューターを長時間動かす記録や、描画の外に出るマークアップは[セキュリティ方針](./SECURITY.md)の対象です。
+
+## Changes / 変更履歴
 
 See [CHANGELOG.md](./CHANGELOG.md) for each release.
 
-## Licence
+各リリースは [CHANGELOG.md](./CHANGELOG.md) をご覧ください。
+
+## Licence / ライセンス
 
 MIT, © John Morris. The board is drawn in code. The sounds are from [Casino Audio by
 Kenney](https://kenney.nl/assets/casino-audio) (Creative Commons Zero, public domain), with
 thanks, re-encoded as short WAV clips: see `sounds/CREDITS.txt`.
+
+MIT ライセンス、© John Morris。盤はコードで描いています。効果音は [Kenney の Casino Audio](https://kenney.nl/assets/casino-audio)（Creative Commons Zero、パブリックドメイン）を短い WAV に変換したものです。感謝します。詳しくは `sounds/CREDITS.txt` をご覧ください。
