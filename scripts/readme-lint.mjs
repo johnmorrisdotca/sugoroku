@@ -108,7 +108,8 @@ export function headings(readme) {
     if (/^\s*(```|~~~)/.test(text)) inCode = !inCode;
     if (inCode) return;
     const match = /^(#{1,6}) (.+?)\s*$/.exec(text);
-    if (match) found.push({ level: match[1].length, title: match[2], line: index + 1 });
+    // A heading in two languages, "English / 日本語", is held to its English half.
+    if (match) found.push({ level: match[1].length, title: match[2].replace(/ \/ [^/]*[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}].*$/u, ""), line: index + 1 });
   });
   return found;
 }

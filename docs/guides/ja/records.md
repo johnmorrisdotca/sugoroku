@@ -21,4 +21,4 @@ console.log(formatPlay(play.moves),replayRecord(record.text()).ok);
 
 ## シードと局面
 
-記録にシードがあれば、開始時の同点も含め、すべての目が`seededDice`の順に合う必要があります。外部の目ならシードを省略し、関係のないものを後から付けません。数字だけの文字列は数値で渡します。`formatPlay`と`parsePlay`は種類に合う合法な表記を扱います。GNU局面IDは手番側を伴う対応する局面を表せますが、未投入の駒は含められません。その場合は標準のテキストやJSONを使います。[positionId](api:positionId)と[記録形式](../../../README.md#games-as-text)を参照してください。
+記録にシードがあれば、開始時の同点も含め、すべての目が`seededDice`の順に合う必要があります。外部の目ならシードを省略し、関係のないものを後から付けません。数字だけの文字列は数値で渡します。`formatPlay`と`parsePlay`は種類に合う合法な表記を扱います。GNU局面IDは手番側を伴う対応する局面を表せますが、未投入の駒は含められません。その場合は標準のテキストやJSONを使います。[positionId](api:positionId)と[記録形式](../text-format.md)を参照してください。

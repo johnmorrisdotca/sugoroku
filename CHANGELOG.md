@@ -6,6 +6,10 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- The README is in English and Japanese, and its long reference and examples are in guides. README を英語と日本語にし、長いリファレンスと例はガイドに移しました。
+
 ### Fixed
 
 - Improve light-theme text contrast on the board, demo, embed builder and documentation. 明るいテーマで、盤面・デモ・埋め込みビルダー・ドキュメントの文字を読みやすくしました。
