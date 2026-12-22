@@ -84,30 +84,30 @@ And in a page, a game to play against the computer, by touch and mouse, with not
 - **Anyone making a board game on the backgammon board**, who wants a variant to be a row
   of settings rather than a new engine, and a computer opponent and a drawing that
   already work for it.
-  <br>**バックギャモンの盤を使うボードゲームを作る方。**新しいエンジンを作らず、設定の1行として種類を追加し、そのまま使えるコンピューター対戦と描画がほしい方に向いています。
+  <br>**バックギャモンの盤を使うボードゲームを作る方**。新しいエンジンを作らず、設定の1行として種類を追加し、そのまま使えるコンピューター対戦と描画がほしい方に向いています。
 
 ## Features / 特長
 
 - **Seven variants as rows of settings**, not seven engines: the classic, Backgammon Race, Anti-Backgammon, Nackgammon, Long Gammon, Hypergammon and Tabula, and the named ways of playing the two old sites printed (`PRESETS`).
-  <br>**7種類のゲームは、7つのエンジンではなく設定の行です。**標準のゲーム、Backgammon Race、Anti-Backgammon、Nackgammon、Long Gammon、Hypergammon、Tabula と、2つの古いサイトが掲げていた名前付きの遊び方（`PRESETS`）があります。
+  <br>**7種類のゲームは、7つのエンジンではなく設定の行です**。標準のゲーム、Backgammon Race、Anti-Backgammon、Nackgammon、Long Gammon、Hypergammon、Tabula と、2つの古いサイトが掲げていた名前付きの遊び方（`PRESETS`）があります。
 - **Every rule checked**: the dice that must be played, entry from the bar, hitting, bearing off, the doubling cube, gammons and backgammons, the Crawford rule, Jacoby and beavers in money play. Held to a brute-force search on thousands of positions of every variant.
-  <br>**すべての規則を確かめます。**使わなければならない目、バーからの復帰、ヒット、上がり、ダブリングキューブ、ギャモンとバックギャモン、クロフォード規則、マネープレイのジャコビーとビーバーです。どの種類も数千の局面で総当たりの探索と照らし合わせています。
+  <br>**すべての規則を確かめます**。使わなければならない目、バーからの復帰、ヒット、上がり、ダブリングキューブ、ギャモンとバックギャモン、クロフォード規則、マネープレイのジャコビーとビーバーです。どの種類も数千の局面で総当たりの探索と照らし合わせています。
 - **Games as text a server can replay**, move by move against the rules, with the dice held to a seed, so a server can tell dice the game was given from dice somebody made up.
-  <br>**サーバーで再生できる文字の記録。**規則に沿って1手ずつ再生し、サイコロはシードで固定されます。ゲームに与えられた目と、誰かが作った目をサーバーで見分けられます。
+  <br>**サーバーで再生できる文字の記録**。規則に沿って1手ずつ再生し、サイコロはシードで固定されます。ゲームに与えられた目と、誰かが作った目をサーバーで見分けられます。
 - **Standard notation** (`24/18 13/11`, `bar/22*`, `6/off`) read and written, and position IDs in the GNU Backgammon form for the standard board.
   <br>**標準の表記**（`24/18 13/11`、`bar/22*`、`6/off`）の読み書きと、標準の盤で使う GNU Backgammon 形式の局面 ID に対応します。
 - **A computer player in four strengths**, written for this package, none of it GPL, with a cube it takes and offers sensibly.
-  <br>**4段階の強さのコンピューター。**このパッケージ用に書いたもので、GPL のコードは含みません。キューブも適切に受けたり、かけたりします。
+  <br>**4段階の強さのコンピューター**。このパッケージ用に書いたもので、GPL のコードは含みません。キューブも適切に受けたり、かけたりします。
 - **Drawn as SVG text**, in an entry of its own: five boards, four sets of checkers, and either way up for a phone.
-  <br>**SVG のテキストとして描画します。**専用のエントリーに、5種類の盤と4組の駒があり、スマートフォン向けの縦向きにもできます。
+  <br>**SVG のテキストとして描画します**。専用のエントリーに、5種類の盤と4組の駒があり、スマートフォン向けの縦向きにもできます。
 - **Played in any page** by touch and mouse (tap a checker then a point, or drag), as one function call (`mountSugoroku`) or one tag (`<sugoroku-board>`), with a match, a cube, undo and a record kept for you.
-  <br>**どのページでも遊べます。**タッチやマウス（駒を押して行き先を押すか、ドラッグ）で操作し、関数1つ（`mountSugoroku`）かタグ1つ（`<sugoroku-board>`）で置けます。試合、キューブ、手の取り消し、記録も管理します。
+  <br>**どのページでも遊べます**。タッチやマウス（駒を押して行き先を押すか、ドラッグ）で操作し、関数1つ（`mountSugoroku`）かタグ1つ（`<sugoroku-board>`）で置けます。試合、キューブ、手の取り消し、記録も管理します。
 - **Optional sounds**: short CC0 clips for a checker set down, a hit, the dice and the cube.
-  <br>**効果音（任意）。**駒を置く、ヒットする、サイコロとキューブを扱う短い CC0 の音です。
+  <br>**効果音（任意）**。駒を置く、ヒットする、サイコロとキューブを扱う短い CC0 の音です。
 - **English, Japanese and French** in the board's words; English and Japanese in the demo.
   <br>盤面の言葉は**英語、日本語、フランス語**、デモは英語と日本語です。
 - **No dependencies**, no network requests, and nothing stored outside the page it is in.
-  <br>**依存パッケージはありません。**ネットワークへの通信はなく、置かれたページの外には何も保存しません。
+  <br>**依存パッケージはありません**。ネットワークへの通信はなく、置かれたページの外には何も保存しません。
 
 ### What's in it / 内容
 
@@ -474,7 +474,7 @@ All of these are held by tests; the named ones are exported.
 | Limit / 制限 | Value / 値 | Where / 参照 |
 | --- | --- | --- |
 | Variants<br>種類 | the keys of `VARIANT_KEYS`<br>`VARIANT_KEYS` のキー | the table under [The variants](docs/guides/rules-reference.md)<br>[ゲームの種類](docs/guides/rules-reference.md)の表 |
-| A match<br>試合 | 0 (money play, game after game) or a whole number of points<br>0（マネープレイで続けて遊ぶ）か、整数のポイント | `rulesProblems` says what else is refused<br>ほかに拒む値は `rulesProblems` が示します |
+| A match<br>試合 | 0 (money play, game after game) or a whole number of points<br>0（マネープレイで続けて遊ぶ）か、整数のポイント | `rulesProblems` says what else is refused<br>ほかに受け付けない値は `rulesProblems` が示します |
 | What the cube shows<br>キューブの値 | up to 64<br>64まで | `CUBE_LIMIT` |
 | Checkers a side<br>各側の駒 | 15, except Hypergammon's 3<br>15個。Hypergammon は3個 | `variantSpec(key).checkers` |
 | Dice to a turn<br>手番のサイコロ | 2, and 3 at Tabula<br>2つ。Tabula は3つ | `variantSpec(key).dice` |
@@ -501,7 +501,7 @@ ES2020 モジュール、カスタム要素、Pointer Events、`ResizeObserver`�
 
 English, Japanese and French, chosen by the `lang` of the board's element or the page's (any `fr-*` tag is French), and followed when it changes. The board's words (`SUGOROKU_STRINGS`) are in all three. **Japanese and French: included; not yet reviewed by a native reader. Corrections welcome.** Every string of the board is listed beside its English in [docs/strings-ja.md](./docs/strings-ja.md) and [docs/strings-fr.md](./docs/strings-fr.md), and there is an [issue template](https://github.com/johnmorrisdotca/sugoroku/issues/new?template=fix-a-translation.md) for fixing one. Any other language is a table of your own. The notation is the standard one (`24/18 13/11`) in each.
 
-英語、日本語、フランス語があります。盤の要素かページの `lang` で選び（`fr-*` はすべてフランス語）、変わると追従します。盤の言葉（`SUGOROKU_STRINGS`）は3言語すべてにあります。**日本語とフランス語は収録済みですが、母語話者の確認はまだです。直しの提案を歓迎します。**盤の文言はすべて、英語と並べて [docs/strings-ja.md](./docs/strings-ja.md) と [docs/strings-fr.md](./docs/strings-fr.md) にあります。直すための [issue テンプレート](https://github.com/johnmorrisdotca/sugoroku/issues/new?template=fix-a-translation.md)もあります。ほかの言語は自分で表を用意して使えます。手の表記はどの言語でも標準のもの（`24/18 13/11`）です。
+英語、日本語、フランス語があります。盤の要素かページの `lang` で選び（`fr-*` はすべてフランス語）、変わると表示も切り替わります。盤の言葉（`SUGOROKU_STRINGS`）は3言語すべてにあります。**日本語とフランス語は収録済みですが、母語話者の確認はまだです。直しの提案を歓迎します**。盤の文言はすべて、英語と並べて [docs/strings-ja.md](./docs/strings-ja.md) と [docs/strings-fr.md](./docs/strings-fr.md) にあります。直すための [issue テンプレート](https://github.com/johnmorrisdotca/sugoroku/issues/new?template=fix-a-translation.md)もあります。ほかの言語は自分で表を用意して使えます。手の表記はどの言語でも標準のもの（`24/18 13/11`）です。
 
 ## Roadmap / 今後の予定
 

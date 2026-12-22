@@ -33,10 +33,10 @@ drawing, so it stands alone as an image).
   a named `board` (`green`, `blue`, `red`, `black`, `wood`) and `checkers` (`classic`,
   `red-and-white`, `gold-and-blue`, `contrast`), and any single `colours` (every colour is a
   custom property such as `--sg-felt`, so a page can set them in its own style).
-  <br>**オプション：**`view`（下側に置くホーム）、`home`（トレーの側、`left` か `right`）、`orientation`（`landscape`、またはスマートフォンに向く縦向きの `portrait`）、ポイントの `numbers`、`theme`（`auto`、`light`、`dark`）、名前付きの `board`（`green`、`blue`、`red`、`black`、`wood`）と `checkers`（`classic`、`red-and-white`、`gold-and-blue`、`contrast`）、個別の色の `colours`（色はすべて `--sg-felt` などのカスタムプロパティなので、ページの CSS でも指定できます）。
+  <br>**オプション**：`view`（下側に置くホーム）、`home`（トレーの側、`left` か `right`）、`orientation`（`landscape`、またはスマートフォンに向く縦向きの `portrait`）、ポイントの `numbers`、`theme`（`auto`、`light`、`dark`）、名前付きの `board`（`green`、`blue`、`red`、`black`、`wood`）と `checkers`（`classic`、`red-and-white`、`gold-and-blue`、`contrast`）、個別の色の `colours`（色はすべて `--sg-felt` などのカスタムプロパティなので、ページの CSS でも指定できます）。
 - **The box is steady.** It is the same size whatever is on the board, with or without dice,
   and a board with no cube has no rail for it, so a page never shifts as the game goes on.
-  <br>**大きさは変わりません。**盤の上に何があっても、サイコロの有無にかかわらず同じ大きさです。キューブのない盤にはその枠がないため、ゲーム中にページがずれません。
+  <br>**大きさは変わりません**。盤の上に何があっても、サイコロの有無にかかわらず同じ大きさです。キューブのない盤にはその枠がないため、ゲーム中にページがずれません。
 - **Nothing on it can be selected, dragged or double-tapped** (`user-select: none`), and
   everything is drawn in code: no images, no fonts, no script in the drawing.
   <br>**選択、ドラッグ、ダブルタップはできません**（`user-select: none`）。すべてコードで描き、画像やフォントは使わず、描画内にスクリプトはありません。
@@ -80,7 +80,7 @@ computer plays either side. Words are in English, Japanese and French and follow
   <br>**効果音**（`sound: true`）：駒を置く・ヒットする音、サイコロとキューブの音です。パッケージの `sounds/` フォルダーにある、Kenney の Casino Audio の短い CC0 の音を使います。`sound: { dice: "/my/dice.wav" }` で自分の音に替えられます。
 - **The box is steady**, the three buttons keep one size and place, and the board stands up in
   a narrow page (`orientation: "auto"`).
-  <br>**大きさは変わりません。**3つのボタンは同じ大きさと位置のままで、幅の狭いページでは盤が縦向きになります（`orientation: "auto"`）。
+  <br>**大きさは変わりません**。3つのボタンは同じ大きさと位置のままで、幅の狭いページでは盤が縦向きになります（`orientation: "auto"`）。
 - A board is also a **tag**, `<sugoroku-board>` (`@johnmorrisdotca/sugoroku/element/define`),
   with the options as attributes: `variant`, `points`, `cube`, `crawford`, `jacoby`, `beaver`,
   `gammons`, `preset`, `seed`, `dice`, `white` and `black` (a strength for a side the computer
@@ -94,11 +94,11 @@ computer plays either side. Words are in English, Japanese and French and follow
 ### What a developer gets / 開発者にとっての利点
 
 - **Typed results**, with a doc comment on every export. Every function is pure and returns new values; the recorder and the mounted board are the two things that keep state.
-  <br>**型の付いた結果。**すべてのエクスポートに説明コメントがあります。関数はどれも純粋で新しい値を返します。状態を持つのはレコーダーと置いた盤面の2つだけです。
+  <br>**型の付いた結果**。すべてのエクスポートに説明コメントがあります。関数はどれも純粋で新しい値を返します。状態を持つのはレコーダーと置いた盤面の2つだけです。
 - **No dependencies.** ES modules, an entry per concern, and `sideEffects` set so that only the define entry has an effect.
-  <br>**依存パッケージはありません。**ES モジュールで、役割ごとにエントリーがあります。`sideEffects` により、副作用があるのは define のエントリーだけです。
+  <br>**依存パッケージはありません**。ES モジュールで、役割ごとにエントリーがあります。`sideEffects` により、副作用があるのは define のエントリーだけです。
 - **Where it runs.** See [Browser support](../../README.md#browser-support--対応ブラウザー).
-  <br>**動作する環境。**[対応ブラウザー](../../README.md#browser-support--対応ブラウザー)をご覧ください。
+  <br>**動作する環境**。[対応ブラウザー](../../README.md#browser-support--対応ブラウザー)をご覧ください。
 
 The cookbook, with the output of each example, is under [Examples](../../README.md#examples--使用例).
 

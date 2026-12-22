@@ -52,21 +52,21 @@ returns a new value.
   times, entry from the bar first, hitting, blots, and bearing off by the exact die or, with
   nothing on a higher point, a larger one. It is held to a plain brute-force search on
   thousands of positions of every variant.
-  <br>**手番。**`legalPlays(spec, position, side, roll)` は規則で認められる手番の指し方をすべて返します。両方の目を使えるなら両方、片方だけなら大きい目を使い、ゾロ目は4回、まずバーからの復帰、ヒット、ブロット、ちょうどの目での上がり（それより後ろに駒がなければ大きい目でも可）を扱います。どの種類も数千の局面で単純な総当たり探索と照らし合わせています。
+  <br>**手番**。`legalPlays(spec, position, side, roll)` は規則で認められる手番の指し方をすべて返します。両方の目を使えるなら両方、片方だけなら大きい目を使い、ゾロ目は4回、まずバーからの復帰、ヒット、ブロット、ちょうどの目での上がり（それより後ろに駒がなければ大きい目でも可）を扱います。どの種類も数千の局面で単純な総当たり探索と照らし合わせています。
 - **A game.** `newGame`, `rollOpening`, `rollDice`, `playMove` (one checker, one die, so a
   page can take them one at a time), `undoMove`, `endTurn`; the cube with `canDouble`,
   `offerDouble`, `takeDouble`, `dropDouble`, `beaverDouble`; `concede` and `agreeDraw`.
   `legalMoves(game)` is what may be played next in a turn that is half played.
-  <br>**ゲーム。**`newGame`、`rollOpening`、`rollDice`、`playMove`（駒1つと目1つ。ページで1手ずつ受けられます）、`undoMove`、`endTurn`。キューブは `canDouble`、`offerDouble`、`takeDouble`、`dropDouble`、`beaverDouble`。ほかに `concede` と `agreeDraw` があります。手番の途中で次に指せる手は `legalMoves(game)` です。
+  <br>**ゲーム**。`newGame`、`rollOpening`、`rollDice`、`playMove`（駒1つと目1つ。ページで1手ずつ受けられます）、`undoMove`、`endTurn`。キューブは `canDouble`、`offerDouble`、`takeDouble`、`dropDouble`、`beaverDouble`。ほかに `concede` と `agreeDraw` があります。手番の途中で次に指せる手は `legalMoves(game)` です。
 - **A match.** `newMatch`, `startGame`, `finishGame`: the score, the Crawford game, the end.
-  <br>**試合。**`newMatch`、`startGame`、`finishGame` で、得点、クロフォードのゲーム、終了を扱います。
+  <br>**試合**。`newMatch`、`startGame`、`finishGame` で、得点、クロフォードのゲーム、終了を扱います。
 
 ### Match play and the cube / 試合とキューブ
 
 - **Scoring:** a win is 1, a gammon (the other side has borne off nothing) 2 and a
   backgammon (and it still has a checker on the bar or in the winner's home board) 3, times
   the cube, when the rules count gammons.
-  <br>**得点：**規則でギャモンを数える場合、通常の勝ちは1、ギャモン（相手が1個も上がっていない）は2、バックギャモン（さらに相手の駒がバーか勝者のホームに残る）は3で、それにキューブの値を掛けます。
+  <br>**得点**：規則でギャモンを数える場合、通常の勝ちは1、ギャモン（相手が1個も上がっていない）は2、バックギャモン（さらに相手の駒がバーか勝者のホームに残る）は3で、それにキューブの値を掛けます。
 - **The cube** is doubled by a side at the start of its turn, before it rolls, when it is in
   the middle or that side holds it; taken, it goes to the side that took it at twice the
   value; dropped, the side that doubled wins the value it showed before. It stops at 64 and
@@ -74,10 +74,10 @@ returns a new value.
   <br>**キューブ**は、中央にあるか自分が持っているとき、手番の初めの振る前にかけられます。相手が受けると値は2倍になって相手のものになり、降りるとかけた側が直前の値の点を得ます。64が上限で、1ポイントの試合では使いません。
 - **Crawford:** the game after a side first comes within a point of winning the match is
   played without the cube, and there is one per match (`crawford: false` turns it off).
-  <br>**クロフォード：**どちらかが初めて勝利まで1ポイントになった次のゲームはキューブなしで行います。試合に1回だけです（`crawford: false` で無効にできます）。
+  <br>**クロフォード**：どちらかが初めて勝利まで1ポイントになった次のゲームはキューブなしで行います。試合に1回だけです（`crawford: false` で無効にできます）。
 - **Dead cube:** when the cube shows enough for either side to win the match, nobody may
   turn it (`cubeIsDead`).
-  <br>**デッドキューブ：**キューブの値が、どちらが勝っても試合が決まる大きさなら、誰もかけられません（`cubeIsDead`）。
+  <br>**デッドキューブ**：キューブの値が、どちらが勝っても試合が決まる大きさなら、誰もかけられません（`cubeIsDead`）。
 - **Jacoby** (money play, `points: 0`): gammons and backgammons score only if the cube was
   turned. **Beavers** (money play): a side that is doubled may redouble at once and keep the
   cube; the other side takes it or drops. Both are off by default.

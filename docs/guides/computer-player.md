@@ -34,7 +34,7 @@ a median of 0.1 ms, 37 ms for the slowest twentieth of `strong`'s, and no more t
 lookahead is held to a budget (`budget`, 60 ms) after which it stops looking at further
 candidates, so a position of hundreds of plays, such as a double, stays well under a tenth of a second.
 
-ノートパソコンでの測定（Node 24、固定シードのゲーム、色は交互）では、`greedy` は `random` に200戦200勝し、各240戦で `careful` は `greedy` に57%、`strong` は55%勝ちました。これほど目の影響が大きいゲームでの、1手番先読みの効果です。1手の時間は中央値0.1ミリ秒、`strong` の遅い方の20分の1で37ミリ秒、最大71ミリ秒です。読みには予算（`budget`、60ミリ秒）があり、超えると残りの候補を調べません。ゾロ目のように手が数百ある局面でも、0.1秒を十分に下回ります。
+ノートパソコンでの測定（Node 24、固定シードのゲーム、色は交互）では、`greedy` は `random` に200戦200勝し、各240戦で `careful` は `greedy` に57%、`strong` は55%勝ちました。これほど目の影響が大きいゲームでの、1手番先読みの効果です。1手の時間は中央値で0.1ミリ秒です。`strong` では遅いほうから20分の1の手で37ミリ秒、最大でも71ミリ秒です。読みには予算（`budget`、60ミリ秒）があり、超えると残りの候補を調べません。ゾロ目のように手が数百ある局面でも、0.1秒を十分に下回ります。
 
 **The cube** is simple and documented: in a race (the sides have passed one another) it uses
 the [Keith count](https://bkgm.com/articles/CubeHandlingInRaces/): each side's pips with a
