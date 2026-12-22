@@ -197,7 +197,9 @@ describe("the README's promises", () => {
 
   it("states the limits as the code has them", () => {
     // The table's English half: a cell in two languages is "English<br>日本語".
-    const limits = rows(section("Limits")).map((row) => `| ${row.join(" | ")} |`).join("\n");
+    const limits = rows(section("Limits"))
+      .map((row) => `| ${row.join(" | ")} |`)
+      .join("\n");
     expect(limits).toContain(`up to ${CUBE_LIMIT} |`);
     expect(limits).toContain(`| ${MOST_DRAWN}, then a count on the fifth |`);
     expect(MOST_DRAWN).toBe(5);
