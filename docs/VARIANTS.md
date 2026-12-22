@@ -93,8 +93,6 @@ Wikipedia notes the stakes may in principle go on.
 
 ### "Backgammon", "Casual Backgammon", "Level 2" and "Level 3"
 
-*Unclear in the brief; clear in ItsYourTurn's help.*
-
 - **Level 2 and Level 3** are not rules. ItsYourTurn's tournament FAQ ("Where are Level 2
   or Level 3 tournament types?") says they are tournament tiers: a Level 2 tournament is
   open to somebody who has already won a tournament section, and Level 3 to a winner of a
@@ -114,7 +112,7 @@ Wikipedia notes the stakes may in principle go on.
 
 ### Backgammon Race
 
-*The brief called this "race (no contact)"; ItsYourTurn's help says otherwise.* "In
+ItsYourTurn's help says, "In
 Backgammon Race, all checkers are on the bar at the start of the game. They must be played
 onto the board according to the roll of the dice. As in regular backgammon, checkers
 enter the board in the opponent's home table. A player may move checkers on the board
