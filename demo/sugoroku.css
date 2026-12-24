@@ -3,6 +3,15 @@
   --intro-room: 8rem;
   --intro-room-wide: 5.25rem;
 }
+header .intro {
+  flex: 1 1 0;
+}
+/* On a narrow window the links take a row of their own in both languages, whichever words are longer. */
+@media (max-width: 1099px) {
+  header .intro {
+    flex-basis: 100%;
+  }
+}
 .setup {
   margin-top: 10px;
 }
