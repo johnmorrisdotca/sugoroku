@@ -9,6 +9,8 @@ All notable changes to this project are written here. The format follows
 ### Changed
 
 - The README is in English and Japanese, and its long reference and examples are in guides. README を英語と日本語にし、長いリファレンスと例はガイドに移しました。
+- The demo names the game you chose under its title, has a credit line, and "Put it in your page" writes the code for any game. デモでは、題名の下に選んだゲームを表示し、クレジットを載せ、「自分のページに入れる」でどのゲームのコードもコピーできるようにしました。
+- Guides for a plain page, Vite and webpack, iframes, frameworks, and TypeScript and Node, each tested against the packed package. 素の HTML、Vite と webpack、iframe、各フレームワーク、TypeScript と Node のガイドを加え、npm の形にしたパッケージで確かめています。
 
 ### Fixed
 

@@ -101,3 +101,10 @@ export async function noSidewaysScroll(page) {
   ]);
   expect(scroll).toBeLessThanOrEqual(client);
 }
+
+/** Choose the page's language, from the header's language button. */
+export async function language(page, code) {
+  await page.locator("header kazoku-language-picker button.opener").click();
+  await page.locator(`header kazoku-language-picker button[data-v="${code}"]`).click();
+  await page.keyboard.press("Escape");
+}

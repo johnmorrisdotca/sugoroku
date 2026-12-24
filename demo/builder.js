@@ -21,7 +21,6 @@ const words = {
     name: "Sugoroku is a Japanese name for a board game played with dice.",
     nameLink: "About the name",
     foot: "The setup is in the link. No play or personal data is stored.",
-    toGallery: "The backgammon boards",
     makerBoard: "A playable board",
     makerBoardSays: "Backgammon and its variants, played by people or the computer.",
     makerPosition: "A board position",
@@ -32,13 +31,12 @@ const words = {
   ja: {
     ...FAMILY_EMBED_BUILDER_WORDS.ja,
     pageDocs: "ドキュメント",
-    pageApi: "API（英語）",
+    pageApi: "API",
     pitch:
       "遊べる双六の盤、または記事に載せる局面を選び、プレビューを確認して、ページに埋め込むコードをコピーできます。",
     name: "「双六」はサイコロを使うボードゲームの名前です。",
     nameLink: "名前について",
     foot: "設定はリンクに入ります。プレイや個人情報は保存しません。",
-    toGallery: "双六の盤",
     makerBoard: "遊べる盤",
     makerBoardSays: "バックギャモンとその種類を、人またはコンピューターで遊べます。",
     makerPosition: "局面",

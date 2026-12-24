@@ -1,7 +1,7 @@
 // The Help switch in the family header: see the top of scripts/family-template.mjs.
 import { expect, test } from "@playwright/test";
 
-import { open } from "./demo.mjs";
+import { language, open } from "./demo.mjs";
 
 // The Help switch in the family header (scripts/family-template.mjs): off, the page is as it was; on, every
 // option row says in one line what it does, in the page's language, and every control in it has hover words.
@@ -49,9 +49,7 @@ test("Help is off at first, and on it shows a line under each option row, in eit
   );
   expect(untitled).toEqual([]);
   const english = await lines.first().textContent();
-  await page.locator("header kazoku-menu.fam-menu button.opener").click();
-  await page.locator('kazoku-language-picker button[data-v="ja"]').click();
-  await page.keyboard.press("Escape");
+  await language(page, "ja");
   await expect(lines.first()).not.toHaveText(english);
   // The choice is kept, and turning it off hides every line again.
   await page.reload();

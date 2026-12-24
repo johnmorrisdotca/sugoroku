@@ -3,7 +3,7 @@
 // the board can be selected, and the drawing's options do what they say.
 import { expect, test } from "@playwright/test";
 
-import { at, noSidewaysScroll, open } from "./demo.mjs";
+import { at, language, noSidewaysScroll, open } from "./demo.mjs";
 
 const URL = "?players=two&seed=3&delay=0&points=3&cube=1";
 
@@ -99,9 +99,7 @@ test("keeps the board's box one shape when the page is read in Japanese", async 
       .boundingBox()
       .then(({ width, height }) => [Math.round(width), Math.round(height)]);
   const english = await box();
-  await page.locator("header kazoku-menu.fam-menu button.opener").click();
-  await page.locator('kazoku-language-picker button[data-v="ja"]').click();
-  await page.keyboard.press("Escape");
+  await language(page, "ja");
   expect(await box()).toEqual(english);
 });
 
