@@ -6,6 +6,8 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+## [1.2.2] - 2026-12-24
+
 ### Changed
 
 - The README is in English and Japanese, and its long reference and examples are in guides. README を英語と日本語にし、長いリファレンスと例はガイドに移しました。
