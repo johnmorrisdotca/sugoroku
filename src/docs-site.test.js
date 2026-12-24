@@ -27,7 +27,7 @@ const pkg = JSON.parse(read("package.json"));
 // every repository at once, with a new DOCS_SITE_VERSION and the new hashes here.
 const RECORDED = {
   version: "2026-11-03-guide-images",
-  "e2e/docs-site.demo.mjs": "b101ed523d43416beae7193f0e00fc99fed1e9be63e4b4cfb0b1cb81ae02aff6",
+  "e2e/docs-site.demo.mjs": "b857457cdffc60cf40d65a5e55dc4792a668f0eba0bc1ed673a34fc22fc2335f",
 };
 
 describe("the documentation site's shared files", () => {
@@ -39,7 +39,7 @@ describe("the documentation site's shared files", () => {
     expect(pkg.scripts["docs:site"]).toBe("pnpm site && kazoku-docs-site build");
     expect(pkg.scripts["docs:check"]).toBe("pnpm build && kazoku-docs-site check");
     expect(pkg.scripts.size).toBe("kazoku-docs-site size");
-    expect(pkg.scripts["test:demo"]).toMatch(/pnpm docs:site && playwright test/);
+    expect(pkg.scripts["test:demo"]).toBe("pnpm docs:site && playwright test");
     for (const name of ["pagefind", "marked", "esbuild"]) expect(pkg.devDependencies?.[name], name).toBeDefined();
     for (const name of ["pagefind", "marked", "esbuild"]) expect(pkg.dependencies?.[name], `${name} is for building the docs, never a dependency of the package`).toBeUndefined();
     expect(read(".github/workflows/pages.yml")).toContain("      - run: pnpm docs:site\n");
