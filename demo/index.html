@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!--family:head-->
+    <link rel="stylesheet" href="family.css" />
+    <link rel="stylesheet" href="sugoroku.css" />
+  </head>
+  <body>
+    <main>
+      <!-- family:header -->
+      <!--frame:header-->
+      <!-- row:game:variants -->
+      <p class="note" id="variant-note" data-testid="variant-note" aria-live="polite"></p>
+      <!-- row:players:players -->
+      <div class="setup fam-actions"><button type="button" class="fam-button" id="new-match" data-testid="new-match" data-say="newMatch"></button></div>
+      <div id="board" data-testid="board"></div>
+      <section class="settings" aria-labelledby="match-title">
+        <h2 id="match-title" data-say="matchTitle">Match and rules</h2>
+        <!-- row:match:points -->
+        <!-- row:cube:cube -->
+        <!-- row:gammons:gammons -->
+        <!-- row:jacoby:jacoby -->
+        <!-- row:beaver:beaver -->
+        <!-- row:strength:strength -->
+      </section>
+      <section class="settings" aria-labelledby="look-title">
+        <h2 id="look-title" data-say="look">Look</h2>
+        <!-- row:boardLook:board-look -->
+        <!-- row:checkersLook:checkers-look -->
+        <!-- row:numbers:numbers -->
+        <!-- row:home:home -->
+        <!-- row:theme:theme -->
+        <!-- row:orientation:orientation -->
+        <!-- row:sound:sound -->
+      </section>
+      <section class="more record" aria-labelledby="record-title">
+        <h2 id="record-title" data-say="recordTitle">The record</h2>
+        <p data-say="recordText"></p>
+        <p class="verdict" id="verdict" data-testid="verdict" aria-live="polite"></p>
+        <pre id="record" data-testid="record"></pre>
+      </section>
+      <!-- family:unreviewed -->
+      <section class="more tag" aria-labelledby="tag-title">
+        <h2 id="tag-title" data-say="tagTitle">As a tag</h2>
+        <p data-say="tagText"></p>
+        <sugoroku-board id="tag" data-testid="tag" variant="nackgammon" points="3" cube gammons black="strong" board="wood"></sugoroku-board>
+      </section>
+      <section class="fam-panel card" aria-labelledby="put-title">
+        <h2 id="put-title">Put it in your page</h2>
+        <p id="put-text">Choose a game, then take the code for your page.</p>
+        <kazoku-embed-panel id="embed-panel" data-testid="embed-panel" no-size sizes="320 480 640" size="480" open-href="embed/" docs-href="docs/">
+          <div slot="options" class="embed-options">
+            <div class="fam-row">
+              <span class="fam-label" id="embed-board-label">Board</span>
+              <fieldset class="fam-seg" id="embed-board" aria-labelledby="embed-board-label" data-testid="embed-board"></fieldset>
+            </div>
+            <div class="fam-row">
+              <span class="fam-label" id="embed-size-label">Size</span>
+              <fieldset class="fam-seg" id="embed-size" aria-labelledby="embed-size-label" data-testid="embed-size">
+                <button type="button" data-value="320">320</button>
+                <button type="button" data-value="480">480</button>
+                <button type="button" data-value="640">640</button>
+              </fieldset>
+            </div>
+          </div>
+        </kazoku-embed-panel>
+      </section>
+      <!--frame:credits-->
+      <!-- family:footer -->
+    </main>
+    <!-- family:script -->
+    <script type="module" src="page-frame.js"></script>
+    <script type="module" src="dist/element-define.js"></script>
+    <script type="module" src="demo.js"></script>
+    <script type="module" src="embed-panel.js"></script>
+  </body>
+</html>

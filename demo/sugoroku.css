@@ -1,7 +1,7 @@
 /* Sugoroku's own look, after family.css: the choices, the board on its page, the settings and the record. */
 :root {
-  --intro-room: 12.5rem;
-  --intro-room-wide: 6.5rem;
+  --intro-room: 8rem;
+  --intro-room-wide: 5.25rem;
 }
 .setup {
   margin-top: 10px;
@@ -61,21 +61,6 @@
   box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35);
 }
 
-.uses {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: grid;
-  gap: 6px;
-}
-.uses code {
-  font-family: var(--mono);
-  font-size: 0.85rem;
-  overflow-wrap: anywhere;
-}
-.more .uses {
-  grid-template-columns: 1fr;
-}
 .tag sugoroku-board {
   display: block;
   max-width: 520px;
@@ -103,11 +88,4 @@
   .settings .fam-label {
     min-width: 100%;
   }
-}
-
-/* Keep navigation width stable across languages. */
-header nav a[data-say="pageDocs"] {
-  inline-size: 8rem;
-  justify-content: center;
-  flex: none;
 }

@@ -18,8 +18,7 @@ const WORDS = {
   en: {
     pageDocs: "Docs",
     pageApi: "API",
-    pitch:
-      "Backgammon and its relatives: Nackgammon, Long Gammon, Hypergammon, Tabula and more, with the doubling cube and matches to any number of points. Tap a checker and then a point, or drag it, against the computer or a friend.",
+    pitch: "Backgammon and its relatives, against the computer or a friend, in your browser.",
     name: "Sugoroku (双六) is the Japanese name for backgammon.",
     nameLink: "About the name",
     game: "Game",
@@ -87,18 +86,14 @@ const WORDS = {
       "Every game is written down as text that a server can replay against the rules. This page does it: it plays the record again, move by move, as the match goes.",
     replays: "The record replays correctly.",
     replayFails: (line, reason) => `The record fails at line ${line}: ${reason}`,
-    moreTitle: "Using it",
-    moreText:
-      "The board above is the package itself: the rules, the cube, the computer and the drawing. Each line below is all it takes.",
     tagTitle: "As a tag",
     tagText: "The same board in one element, with no framework: a Nackgammon match to 3 points against the computer.",
     foot: "The rules are held to a brute-force check on thousands of positions and to games of every variant played to their end. Your choices stay on this device.",
   },
   ja: {
     pageDocs: "ドキュメント",
-    pageApi: "API（英語）",
-    pitch:
-      "バックギャモンとその仲間（ナックギャモン、ロングギャモン、ハイパーギャモン、タブラなど）を、ダブリングキューブと好きなポイント数のマッチで遊べます。駒をタップして行き先をタップするか、ドラッグして動かします。相手はコンピューターでも友だちでも。",
+    pageApi: "API",
+    pitch: "バックギャモンと仲間のゲームを、ブラウザーで友だちやコンピューターと遊べます。",
     name: "双六（すごろく）は、バックギャモンの日本での古い呼び名です。",
     nameLink: "名前について（英語）",
     game: "ゲーム",
@@ -155,9 +150,6 @@ const WORDS = {
       "どのゲームも、サーバーがルールに照らして再生できるテキストとして書き留められます。このページも、マッチが進むたびに棋譜を一手ずつ再生して確かめています。",
     replays: "棋譜は正しく再生できました。",
     replayFails: (line, reason) => `棋譜は${line}行目で失敗しました：${reason}`,
-    moreTitle: "使い方",
-    moreText:
-      "上の盤面は、このパッケージそのもの（ルール、キューブ、コンピューター、描き方）で動いています。下の各行がそれぞれ必要なコードのすべてです。",
     tagTitle: "タグとして",
     tagText: "同じ盤面を、フレームワークなしの一つの要素で。3ポイントのナックギャモン、相手はコンピューターです。",
     foot: "ルールは、数千の局面での総当たりの確認と、すべての種類のゲームを最後まで遊ばせる試験で守られています。選んだ内容はこの端末に残ります。",
@@ -383,6 +375,25 @@ function choices() {
   );
   disabled("strength", choice.players === "two");
   document.getElementById("variant-note").textContent = say("variantNotes")[choice.variant];
+  name();
+}
+
+/** The header line names the game on the board, and the embed panel starts from it. */
+function name() {
+  document.documentElement.dataset.chosen = choice.variant;
+  const header = document.querySelector("kazoku-page-header");
+  header.texts = {
+    en: {
+      name: "Sugoroku 双六",
+      what: WORDS.en.variants[choice.variant],
+      description: header.getAttribute("description"),
+    },
+    ja: {
+      name: "双六 Sugoroku",
+      what: WORDS.ja.variants[choice.variant],
+      description: header.getAttribute("description-ja"),
+    },
+  };
 }
 
 function settings() {
