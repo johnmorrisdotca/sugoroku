@@ -1,6 +1,6 @@
 {
   "name": "@johnmorrisdotca/sugoroku",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "description": "Sugoroku 双六 — Backgammon and its variants: native rules, doubling cube, match play, Long Gammon, Nackgammon, Hypergammon and Tabula, replayable records, computer players and an SVG board. TypeScript, zero dependencies.",
   "keywords": [
     "backgammon",
@@ -129,7 +129,7 @@
     "@angular/platform-browser": "^22.2.4",
     "@axe-core/playwright": "^4.14.1",
     "@biomejs/biome": "2.6.10",
-    "@johnmorrisdotca/kazoku-ui": "^1.14.3",
+    "@johnmorrisdotca/kazoku-ui": "^1.17.1",
     "@playwright/test": "1.63.0",
     "@sveltejs/vite-plugin-svelte": "^7.3.1",
     "@types/react": "^19",
