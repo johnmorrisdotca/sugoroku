@@ -95,7 +95,7 @@ const WORDS = {
     pageApi: "API",
     pitch: "バックギャモンと仲間のゲームを、ブラウザーで友だちやコンピューターと遊べます。",
     name: "双六（すごろく）は、バックギャモンの日本での古い呼び名です。",
-    nameLink: "名前について（英語）",
+    nameLink: "名前について",
     game: "ゲーム",
     variants: {
       backgammon: "バックギャモン",
