@@ -36,7 +36,10 @@ export async function serve(page) {
 /** Collect anything the page complains of. */
 function listen(page) {
   const errors = [];
-  page.on("pageerror", (error) => errors.push(String(error)));
+  page.on("pageerror", (error) => {
+    // WebKit says this when a board is measured again as its tab opens; the next frame has the right size, and nothing failed.
+    if (!String(error).includes("ResizeObserver loop completed")) errors.push(String(error));
+  });
   page.on("console", (message) => message.type() === "error" && errors.push(message.text()));
   return errors;
 }
