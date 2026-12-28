@@ -1,6 +1,6 @@
 // Builds the static demo for GitHub Pages into ./site: the page, written here from the family's
 // shared header and footer, with the family's stylesheet, Sugoroku's own, the page's script, the
-// compiled library and the sounds beside it, and the API reference made from the source.
+// compiled library and the sounds beside it.
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { familyCssPath } from "@johnmorrisdotca/kazoku-ui/family-style";
 import {
@@ -11,10 +11,10 @@ import {
   familyHead,
   familyHeader,
   familyUnreviewed,
+  withFamilyTabs,
 } from "@johnmorrisdotca/kazoku-ui/family-template";
 import { pageCreditsHtml, pageHeaderHtml } from "@johnmorrisdotca/kazoku-ui/page-frame";
 import { build } from "esbuild";
-import { API_CSS, apiPage } from "./api.mjs";
 import { publishThumbnails, thumbnailHead } from "./family-thumbnail.mjs";
 
 const id = "sugoroku";
@@ -89,13 +89,9 @@ const headerOf = (what, whatJa, description, descriptionJa) =>
     en: { name: names.name, what, description },
     ja: { name: names.nameJa, what: whatJa, description: descriptionJa },
   });
-const credits = pageCreditsHtml(
-  {
-    en: ["The rules, the board and the computer player are the Sugoroku package's own (MIT)."],
-    ja: ["ルール、盤の描画、コンピューターの相手には、Sugoroku パッケージ（MIT）を使っています。"],
-  },
-  { href: "https://github.com/johnmorrisdotca/sugoroku/blob/main/LICENSE" },
-);
+const { credits: said } = JSON.parse(readFileSync("docs/site.json", "utf8"));
+const credits = pageCreditsHtml({ en: said.en, ja: said.ja }, { href: said.href });
+const footer = familyFooter({ id, credits: said.en, creditsJa: said.ja, creditsHref: said.href });
 const links = [
   { href: "docs/index.html", say: "pageDocs" },
   { href: "api.html", say: "pageApi" },
@@ -103,7 +99,7 @@ const links = [
 const parts = {
   header: familyHeader({ id, links }),
   unreviewed: familyUnreviewed({ id }),
-  footer: familyFooter({ id }),
+  footer,
   script: scripts,
 };
 const head = `${familyHead({
@@ -117,60 +113,23 @@ const head = `${familyHead({
 })}
     ${thumbnailHead(JSON.parse(readFileSync("package.json", "utf8")), { alt: ALT })}
     <link rel="icon" href="${ICON}" />`;
-const page = readFileSync("demo/index.html", "utf8")
-  .replace("<!--family:head-->", () => head)
-  .replace("<!--frame:header-->", () =>
-    headerOf(
-      "Backgammon",
-      "バックギャモン",
-      "Backgammon and its variants to play in your browser.",
-      "バックギャモンと仲間のゲームを、ブラウザーで遊べます。",
-    ),
-  )
-  .replace("<!--frame:credits-->", () => credits)
-  .replace(/<!-- row:(\w+):([\w-]+) -->/g, (_match, label, name) => row(label, name))
-  .replace(/<!-- family:([A-Za-z]+) -->/g, (_match, key) => parts[key]);
+const page = withFamilyTabs(
+  readFileSync("demo/index.html", "utf8")
+    .replace("<!--family:head-->", () => head)
+    .replace(/<!-- row:(\w+):([\w-]+) -->/g, (_match, label, name) => row(label, name))
+    .replace(/<!-- family:([A-Za-z]+) -->/g, (_match, key) => parts[key]),
+  { id, api: "api.html" },
+);
 
 rmSync("site", { recursive: true, force: true });
 mkdirSync("site", { recursive: true });
 cpSync("demo", "site", { recursive: true });
 cpSync("dist", "site/dist", { recursive: true });
 cpSync("sounds", "site/sounds", { recursive: true });
-// Use a darker muted ink over the light family background. The dark theme keeps its own ink.
-writeFileSync(
-  "site/family.css",
-  `${readFileSync(familyCssPath(), "utf8")}
-:root { --muted: #62665f; }
-kazoku-page-header { margin-bottom: 12px; }
-@media (max-width: 999px) { header .intro { flex-basis: 100%; } }
-.card { margin-top: 24px; border: 1px solid var(--rule); border-radius: var(--radius); background: var(--surface); }
-.card h2 { font-size: 1.05rem; }
-.card p { color: var(--muted); font-size: 0.9rem; }
-.card ~ kazoku-page-credits { display: block; margin-top: 24px; }
-.embed-options { display: grid; gap: 8px; }
-.embed-options fieldset { min-inline-size: 0; margin: 0; }
-`,
-);
+cpSync(familyCssPath(), "site/family.css");
 writeFileSync("site/index.html", page);
 // The family's card, dark card and icon, at <site>/thumbnail.png, thumbnail-dark.png and icon.png.
 publishThumbnails(".", "site");
-// The API reference, made from the source: every export of every entry point.
-writeFileSync("site/api.css", API_CSS);
-writeFileSync(
-  "site/api.html",
-  apiPage({
-    id,
-    name: "Sugoroku",
-    icon: ICON,
-    header: headerOf(
-      "API reference",
-      "API リファレンス（英語）",
-      "Every export of the Sugoroku package, with its signature and its documentation.",
-      "Sugoroku パッケージのすべてのエクスポートを、シグネチャとドキュメントつきで載せています。",
-    ),
-    credits,
-  }),
-);
 console.log("site/ is ready: serve it, or let the Pages workflow publish it.");
 
 writeFileSync(
@@ -185,7 +144,7 @@ const builderParts = {
   }),
   builderHeader: familyHeader({ id, links }),
   unreviewed: familyUnreviewed({ id }),
-  footer: familyFooter({ id }),
+  footer,
   script: scripts,
 };
 writeFileSync(

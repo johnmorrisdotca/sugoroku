@@ -86,6 +86,26 @@ const WORDS = {
       "Every game is written down as text that a server can replay against the rules. This page does it: it plays the record again, move by move, as the match goes.",
     replays: "The record replays correctly.",
     replayFails: (line, reason) => `The record fails at line ${line}: ${reason}`,
+    pageBuilder: "Build an embed",
+    howGames: "The games",
+    howAim: "Aim",
+    howAimText:
+      "Bring all your checkers round to your home board, the last six points, then bear them off. The first side with none left wins.",
+    howTurn: "A turn",
+    howTurnText:
+      "Press Roll dice, then move one checker for each die: tap it and tap a lit point, or drag it. A double is played four times. Undo takes a move back, and Done ends the turn.",
+    howHit: "Hitting",
+    howHitText:
+      "A point with two or more checkers is closed to the other side. A checker standing alone can be hit. It goes to the bar and must come back in before anything else moves.",
+    howOff: "Bearing off",
+    howOffText:
+      "When all your checkers are home, a die takes one off its own point. A higher roll takes one off the farthest point you still hold.",
+    howWin: "Winning",
+    howWinText:
+      "A win is one point. It is two, a gammon, if the other side has borne none off, and three if they also still have a checker on the bar or in your home board.",
+    howCube: "The doubling cube",
+    howCubeText:
+      "Before you roll, you may offer to double the stakes. The other side takes the cube, or drops and loses the game. After that, only the side holding it may double.",
     tagTitle: "As a tag",
     tagText: "The same board in one element, with no framework: a Nackgammon match to 3 points against the computer.",
     foot: "The rules are held to a brute-force check on thousands of positions and to games of every variant played to their end. Your choices stay on this device.",
@@ -150,6 +170,26 @@ const WORDS = {
       "どのゲームも、サーバーがルールに照らして再生できるテキストとして書き留められます。このページも、マッチが進むたびに棋譜を一手ずつ再生して確かめています。",
     replays: "棋譜は正しく再生できました。",
     replayFails: (line, reason) => `棋譜は${line}行目で失敗しました：${reason}`,
+    pageBuilder: "埋め込みコードの作成",
+    howGames: "ゲームの種類",
+    howAim: "目的",
+    howAimText:
+      "駒を全部、最後の6ポイント（自分の陣地）まで進めてから、盤の外へ上げます。先に全部上げたほうの勝ちです。",
+    howTurn: "手番",
+    howTurnText:
+      "「サイコロを振る」を押し、目一つにつき駒を一つ進めます。駒をタップして光ったポイントをタップするか、ドラッグします。ゾロ目は4回分です。「戻す」で一手戻し、「終わり」で手番を終えます。",
+    howHit: "ヒット",
+    howHitText:
+      "相手の駒が2個以上あるポイントには入れません。1個だけの駒はヒットできます。ヒットされた駒はバーに置かれ、先に盤へ戻さないと、ほかの駒を動かせません。",
+    howOff: "上がり",
+    howOffText:
+      "駒が全部自分の陣地に入ったら、サイコロの目と同じポイントの駒を上げられます。目のほうが大きければ、いちばん遠い駒を上げます。",
+    howWin: "勝ち点",
+    howWinText:
+      "勝つと1点です。相手が1個も上げていなければギャモンで2点、さらに相手の駒がバーか自分の陣地に残っていれば3点です。",
+    howCube: "ダブリングキューブ",
+    howCubeText:
+      "サイコロを振る前に、賭け点を2倍にしようと言えます。相手は受けるか、降りてそのゲームに負けます。次からは、キューブを持っている側だけが2倍にできます。",
     tagTitle: "タグとして",
     tagText: "同じ盤面を、フレームワークなしの一つの要素で。3ポイントのナックギャモン、相手はコンピューターです。",
     foot: "ルールは、数千の局面での総当たりの確認と、すべての種類のゲームを最後まで遊ばせる試験で守られています。選んだ内容はこの端末に残ります。",
@@ -375,25 +415,23 @@ function choices() {
   );
   disabled("strength", choice.players === "two");
   document.getElementById("variant-note").textContent = say("variantNotes")[choice.variant];
-  name();
+  // The embed panel starts from the game on the board.
+  document.documentElement.dataset.chosen = choice.variant;
 }
 
-/** The header line names the game on the board, and the embed panel starts from it. */
-function name() {
-  document.documentElement.dataset.chosen = choice.variant;
-  const header = document.querySelector("kazoku-page-header");
-  header.texts = {
-    en: {
-      name: "Sugoroku 双六",
-      what: WORDS.en.variants[choice.variant],
-      description: header.getAttribute("description"),
-    },
-    ja: {
-      name: "双六 Sugoroku",
-      what: WORDS.ja.variants[choice.variant],
-      description: header.getAttribute("description-ja"),
-    },
-  };
+/** How to play: what each game changes. */
+function howGames() {
+  document.getElementById("how-variants").replaceChildren(
+    ...VARIANT_KEYS.map((key) => {
+      const row = document.createElement("div");
+      const term = document.createElement("dt");
+      const text = document.createElement("dd");
+      term.textContent = say("variants")[key];
+      text.textContent = say("variantNotes")[key];
+      row.append(term, text);
+      return row;
+    }),
+  );
 }
 
 function settings() {
@@ -467,6 +505,8 @@ function changeLook(next) {
 
 function recordOf() {
   const pre = document.getElementById("record");
+  // It scrolls, so the keyboard has to reach it.
+  pre.tabIndex = 0;
   const verdict = document.getElementById("verdict");
   if (mount === null) return;
   const text = mount.record();
@@ -497,6 +537,7 @@ function put() {
 
 function render() {
   language.say();
+  howGames();
   choices();
   settings();
   recordOf();
@@ -512,8 +553,7 @@ put();
 host.dataset.ready = "true";
 
 function docsLink() {
-  document
-    .querySelector('[data-say="pageDocs"]')
-    ?.setAttribute("href", language.lang === "ja" ? "docs/ja/index.html" : "docs/index.html");
+  for (const link of document.querySelectorAll('header [data-say="pageDocs"]'))
+    link.setAttribute("href", language.lang === "ja" ? "docs/ja/index.html" : "docs/index.html");
 }
 docsLink();

@@ -36,7 +36,10 @@ export async function serve(page) {
 /** Collect anything the page complains of. */
 function listen(page) {
   const errors = [];
-  page.on("pageerror", (error) => errors.push(String(error)));
+  page.on("pageerror", (error) => {
+    // WebKit says this when a board is measured again as its tab opens; the next frame has the right size, and nothing failed.
+    if (!String(error).includes("ResizeObserver loop completed")) errors.push(String(error));
+  });
   page.on("console", (message) => message.type() === "error" && errors.push(message.text()));
   return errors;
 }
@@ -45,11 +48,13 @@ export const at = (id) => `[data-testid="${id}"]`;
 export const board = (page) => page.locator(`${at("board")} svg.sugoroku`);
 
 /** Open the demo with a query and wait until its board is drawn; returns what the page complains of. */
-export async function open(page, query = "") {
+export async function open(page, query = "", { shown = true } = {}) {
   const errors = listen(page);
   await serve(page);
   await page.goto(`/${query}`);
-  await page.waitForSelector(`${at("board")}[data-ready="true"] svg.sugoroku`);
+  await page.waitForSelector(`${at("board")}[data-ready="true"] svg.sugoroku`, {
+    state: shown ? "visible" : "attached",
+  });
   return errors;
 }
 
@@ -68,10 +73,23 @@ export async function bare(page, html, { lang = "en" } = {}) {
   return errors;
 }
 
+/** Open the tab that holds a thing, when it is not the one showing. */
+export async function show(page, target) {
+  const tab = await target.evaluate((element) => {
+    // A part inside an element's own tree has the element as its host.
+    let at = element;
+    while (at.getRootNode().host) at = at.getRootNode().host;
+    const holder = at.closest(".fam-page");
+    return holder?.hidden ? holder.id : null;
+  });
+  if (tab !== null) await page.locator(`#tab-${tab}`).click();
+}
+
 /** Tap, as a finger would where the page is touched and as a mouse where it is not. */
 export async function tap(page, selector) {
   const { test } = await import("@playwright/test");
   const target = typeof selector === "string" ? page.locator(selector).first() : selector;
+  await show(page, target);
   await target.scrollIntoViewIfNeeded();
   if (test.info().project.use.hasTouch === true) await target.tap();
   else await target.click();
@@ -107,4 +125,12 @@ export async function language(page, code) {
   await page.locator("header kazoku-language-picker button.opener").click();
   await page.locator(`header kazoku-language-picker button[data-v="${code}"]`).click();
   await page.keyboard.press("Escape");
+}
+
+/** The page links stand in the header on a desk and in the Menu on a phone: the one that can be pressed. */
+export async function pageLink(page, find) {
+  const link = page.locator("header nav > a").and(find);
+  if (await link.isVisible()) return link;
+  await page.locator("header kazoku-menu.fam-menu .opener").click();
+  return page.locator("header kazoku-menu.fam-menu a").and(find);
 }
