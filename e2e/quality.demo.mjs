@@ -19,7 +19,12 @@ test.beforeEach(async ({ page }) => {
   await serve(page);
 });
 
-for (const { name, path, ready } of views) {
+const tabs = [
+  { name: "how to play", path: "/?lang=en&theme=light&seed=42#how", ready: "#how-facts" },
+  { name: "use it", path: "/?lang=en&theme=light&seed=42#embed", ready: "#embed-panel" },
+];
+
+for (const { name, path, ready } of [...views, ...tabs]) {
   test(`${name} has no WCAG A or AA violations`, async ({ page }, testInfo) => {
     test.skip(testInfo.project.name === "webkit-phone", "Scan both viewport sizes in Chromium.");
     await page.goto(path);

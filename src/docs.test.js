@@ -171,7 +171,7 @@ describe("the README's promises", () => {
       readme.indexOf("\n## ", readme.indexOf("### The family")),
     );
     for (const { id, name, kana } of family) expect(block, id).toContain(`- [${name}](${familyRepo(id)}) (${kana}`);
-    expect(block).toMatch(/one of [a-z-]+ packages/);
+    expect(block).toContain("one of a family of small packages");
     expect([...block.matchAll(/^- \[/gm)]).toHaveLength(family.length);
   });
 

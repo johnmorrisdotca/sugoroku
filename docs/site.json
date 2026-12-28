@@ -9,6 +9,11 @@
     "ja": "「双六」は、盤と駒で遊ぶゲームの名前です。"
   },
   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%232f5d4a'/%3E%3Crect x='20' y='20' width='60' height='60' rx='12' fill='%23f3efe4'/%3E%3Cg fill='%231f2320'%3E%3Ccircle cx='38' cy='34' r='6'/%3E%3Ccircle cx='62' cy='34' r='6'/%3E%3Ccircle cx='38' cy='50' r='6'/%3E%3Ccircle cx='62' cy='50' r='6'/%3E%3Ccircle cx='38' cy='66' r='6'/%3E%3Ccircle cx='62' cy='66' r='6'/%3E%3C/g%3E%3C/svg%3E",
+  "credits": {
+    "en": "The rules, the board and the computer player are this package's own work, under the MIT licence. No one else's data is used.",
+    "ja": "ルール、盤の絵、コンピューターの相手は、このパッケージで作ったものです（MITライセンス）。外部のデータは使っていません。",
+    "href": "https://github.com/johnmorrisdotca/sugoroku/blob/main/LICENSE"
+  },
   "entries": {
     ".": {
       "en": "Rules, games and records",
