@@ -118,8 +118,14 @@ const options = [
   row(
     "seed",
     "text",
-    ["Seed", "An optional number or text for the dice stream."],
-    ["シード", "サイコロの出目を決める数値またはテキストです。指定は任意です。"],
+    [
+      "Seed",
+      "Optional dice seed. Open and iframe links take up to 100 letters, digits, spaces, underscores, dots or hyphens.",
+    ],
+    [
+      "シード",
+      "出目を決めます。指定は任意です。埋め込みページを開くときやiframeを使うときは、文字、数字、空白、下線、ピリオド、ハイフンを100文字まで使えます。",
+    ],
     { names: { board: "seed", mount: "seed" } },
   ),
   row(
@@ -350,15 +356,17 @@ const builder = familyEmbedBuilder({
   },
   makers,
   code: ({ maker, format, settings, embedAddress }) => {
-    copy.disabled = problem(maker, settings);
-    if (copy.disabled) {
+    const frame = format === "iframe" || format === "url";
+    const seed = settings.seed ?? "";
+    const badSeed = maker === "board" && seed !== "" && !/^[\p{L}\p{N} _.-]{1,100}$/u.test(seed);
+    copy.disabled = problem(maker, settings) || (frame && badSeed);
+    if (copy.disabled || badSeed) {
       panel.openHref = "";
-      return null;
+      return copy.disabled ? null : undefined;
     }
     const frameSettings = settings.lang === undefined ? { ...settings, lang: page.lang } : settings;
     panel.openHref = embedAddress(options, frameSettings, maker);
-    if ((format === "iframe" || format === "url") && frameSettings !== settings)
-      return builder.codeFor(maker, format, options, frameSettings);
+    if (frame && frameSettings !== settings) return builder.codeFor(maker, format, options, frameSettings);
     return undefined;
   },
 });

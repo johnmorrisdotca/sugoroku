@@ -34,6 +34,7 @@ description: 1つの iframe で、ほかのサイトに遊べる盤を表示し�
 | `board` | `green`、`blue`、`red`、`black`、`wood` | `green` |
 | `black`、`white` | `random`、`greedy`、`careful`、`strong` | その側は人が指します |
 | `width` | 100〜2000ピクセル | 枠の幅 |
-| `lang` | `en`、`ja` | 英語 |
+| `lang` | `en`、`ja`、`fr` | 英語 |
+| `seed` | 文字、数字、空白、下線、ピリオド、ハイフンを1〜100文字 | ランダムな出目 |
 
 局面の図を表示する指定など、すべての指定は[双六の埋め込み（英語）](../../embeds.md)を見てください。

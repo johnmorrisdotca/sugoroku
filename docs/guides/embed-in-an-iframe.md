@@ -34,6 +34,7 @@ The embed page draws one board from what its address says. It needs no script on
 | `board` | `green`, `blue`, `red`, `black`, `wood` | `green` |
 | `black`, `white` | `random`, `greedy`, `careful`, `strong` | a person plays that side |
 | `width` | 100 to 2000 pixels | the frame's width |
-| `lang` | `en`, `ja` | English |
+| `lang` | `en`, `ja`, `fr` | English |
+| `seed` | 1 to 100 letters, digits, spaces, underscores, dots or hyphens | random dice |
 
 See [backgammon embeds](../embeds.md) for every setting, including a drawn position.

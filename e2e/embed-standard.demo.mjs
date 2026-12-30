@@ -2,6 +2,15 @@ import { expect, test } from "@playwright/test";
 import { language, serve } from "./demo.mjs";
 
 const formats = ["element", "iframe", "module", "react", "vue", "svelte", "angular", "html", "url"];
+const markers = {
+  element: '<script type="module" src=',
+  module: "document.createElement(",
+  react: "export function Example()",
+  vue: "<script setup>",
+  svelte: "<script>",
+  angular: "@Component(",
+  html: '<script type="module" src=',
+};
 
 test("the shared builder covers playable and static options and writes every host format", async ({ page }) => {
   const errors = [];
@@ -41,6 +50,7 @@ test("the shared builder covers playable and static options and writes every hos
       "iframe URL",
     ]);
     await expect(panel.locator('[part="open"]')).toHaveAttribute("href", /lang=ja/);
+    let elementCode;
     for (const format of formats) {
       const tab = panel.locator(`[data-kind="${format}"]`);
       await tab.click();
@@ -53,6 +63,9 @@ test("the shared builder covers playable and static options and writes every hos
         await expect(code).toHaveText(`https://johnmorrisdotca.github.io/sugoroku/${href}`);
       } else {
         await expect(code).toContainText(`sugoroku-${maker}`);
+        await expect(code).toContainText(markers[format]);
+        if (format === "element") elementCode = await code.textContent();
+        if (format === "html") expect(await code.textContent()).toBe(elementCode);
       }
     }
   }
@@ -110,23 +123,77 @@ test("the builder copies the latest code and setup, restores the tab and resets 
   await expect(code).toContainText('size="medium"');
   await expect(code).not.toContainText("My board");
 });
+test("a seed the frame cannot use still works in element code", async ({ page }) => {
+  await serve(page);
+  await page.goto("/builder.html?lang=en");
+  const panel = page.locator("#bld-embed");
+  const code = panel.locator('[part="code"]');
+  const copy = panel.locator('[part="copy"]');
+  const open = panel.locator('[part="open"]');
+  const seed = page.locator("#opt-seed");
+  await seed.fill("match:42");
+  await expect(code).toContainText('seed="match:42"');
+  await expect(copy).toBeEnabled();
+  await expect(open).toBeHidden();
+  for (const format of ["iframe", "url"]) {
+    await panel.locator(`[data-kind="${format}"]`).click();
+    await expect(code).toHaveText("");
+    await expect(copy).toBeDisabled();
+    await expect(open).toBeHidden();
+  }
+  await seed.fill("match-42");
+  await expect(copy).toBeEnabled();
+  await expect(open).toHaveAttribute("href", /seed=match-42/);
+  await expect(code).toContainText("seed=match-42");
+});
+test("both embed pages keep the French chosen in the builder", async ({ page }) => {
+  await serve(page);
+  for (const maker of ["board", "position"]) {
+    await page.goto(`/builder.html?lang=en#make=${maker}&show=url`);
+    await page.locator('#opt-lang [data-value="fr"]').click();
+    const open = page.locator('#bld-embed [part="open"]');
+    await expect(open).toHaveAttribute("href", /lang=fr/);
+    await page.goto(`/${await open.getAttribute("href")}`);
+    await expect(page.locator("html")).toHaveAttribute("lang", "fr");
+    const board = page.locator(`sugoroku-${maker}`);
+    await expect(board).toHaveAttribute("lang", "fr");
+    if (maker === "position")
+      await expect(board.locator("svg")).toHaveAttribute("aria-label", "Position de backgammon");
+  }
+});
 test("a bad position cannot be copied or opened, even during an edit", async ({ page }) => {
   await serve(page);
+  await page.addInitScript(() => {
+    globalThis.writes = 0;
+    Object.defineProperty(navigator, "clipboard", {
+      value: { writeText: () => globalThis.writes++ },
+    });
+  });
   await page.goto("/builder.html?lang=ja#make=position&show=url");
   const panel = page.locator("#bld-embed");
   const copy = panel.locator('[part="copy"]');
   const open = panel.locator('[part="open"]');
   await expect(open).toHaveAttribute("href", /^embed\/position\/\?.*lang=ja/);
-  await page.locator("#opt-position").fill("bad");
-  await copy.evaluate((button) => button.click());
-  await expect(copy).toBeDisabled();
-  await expect(open).toBeHidden();
-  await expect(panel.locator('[part="code"]')).toHaveText("");
-  await expect(page.locator("#bld-note")).not.toHaveText("");
-  await page.locator("#opt-position").fill("");
-  await expect(copy).toBeEnabled();
-  await expect(open).toBeVisible();
-  await expect(page.locator("#bld-stage sugoroku-position svg")).toBeVisible();
+  for (const part of ["copy", "open"]) {
+    const cancelled = await panel.evaluate((element, part) => {
+      const field = document.getElementById("opt-position");
+      const target = element.shadowRoot.querySelector(`[part="${part}"]`);
+      field.value = "bad";
+      field.dispatchEvent(new Event("input", { bubbles: true }));
+      const click = new MouseEvent("click", { bubbles: true, composed: true, cancelable: true });
+      return !target.dispatchEvent(click);
+    }, part);
+    expect(await page.evaluate(() => globalThis.writes)).toBe(0);
+    if (part === "open") expect(cancelled).toBe(true);
+    await expect(copy).toBeDisabled();
+    await expect(open).toBeHidden();
+    await expect(panel.locator('[part="code"]')).toHaveText("");
+    await expect(page.locator("#bld-note")).not.toHaveText("");
+    await page.locator("#opt-position").fill("");
+    await expect(copy).toBeEnabled();
+    await expect(open).toBeVisible();
+    await expect(page.locator("#bld-stage sugoroku-position svg")).toBeVisible();
+  }
 });
 test("the playable board preserves native actions and callback changes preserve play", async ({ page }) => {
   await serve(page);
