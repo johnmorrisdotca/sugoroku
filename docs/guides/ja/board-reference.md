@@ -61,6 +61,8 @@ element.addEventListener("sugoroku-turn", (event) => console.log(event.detail.no
 
 ### 埋め込みビルダー
 
+遊べる盤か局面を選び、サイズを決めてプレビューを確認します。**コード**の下で、カスタム要素、iframe、ESモジュール、React 19、Vue、Svelte、Angular、HTML、iframe URLから選びます。**コードをコピー**で選んだタブのコードをコピーできます。**この盤へのリンクをコピー**で設定とタブをリンクに残せます。**最初からやり直す**で今の盤や局面の設定を初期値に戻せます。ここから埋め込みページやドキュメントも開けます。
+
 [遊べる盤面や局面を作り](https://johnmorrisdotca.github.io/sugoroku/builder.html)、埋め込みコードをコピーできます。盤面には `size`（small/medium/large）、ピクセル指定の `width`、読み上げ用の `label`、ホスト側の `options` があります。属性はプロパティに反映され、`game`、`match` と盤面のすべてのメソッドもそのまま使えます。`beaver` への代入は規則を変え、`beaver()` は本来の操作をします。
 
 `<sugoroku-position position="4HPwATDgc/ABMA" turn="white" size="small">` は、GNU の局面 ID または JSON の局面を表示します。構造化した `value`、描画の `options`、独自のタグ名、対応するすべてのホスト形式は[埋め込みガイド](../../embeds.md)で説明しています。
