@@ -108,7 +108,7 @@ The cookbook, with the output of each example, is under [Examples](../../README.
 
 Choose a playable board or a position, set the size and check the preview. Under **The code**, choose Custom element, iframe, ES module, React 19, Vue, Svelte, Angular, Plain HTML or iframe URL. **Copy code** copies the selected tab. **Copy a link to this board** saves your settings and tab in the link. **Start again** resets the settings for the current board or position. You can also open the embed page or read the docs there.
 
-遊べる盤か局面を選び、サイズを決めてプレビューを確認します。**コード**の下で、カスタム要素、iframe、ESモジュール、React 19、Vue、Svelte、Angular、HTML、iframe URLから選びます。**コードをコピー**で選んだタブのコードをコピーできます。**この盤へのリンクをコピー**で設定とタブをリンクに残せます。**最初からやり直す**で今の盤や局面の設定を初期値に戻せます。ここから埋め込みページやドキュメントも開けます。
+遊べる盤か局面を選び、表示の大きさを決めてプレビューを確認します。**コード**の下で、カスタム要素、iframe、ESモジュール、React 19、Vue、Svelte、Angular、HTML、iframe URLから選びます。**コードをコピー**で選んだタブのコードをコピーできます。**この盤へのリンクをコピー**で設定とタブをリンクに残せます。**最初からやり直す**で今の盤や局面の設定を初期値に戻せます。ここから埋め込みページやドキュメントも開けます。
 
 [Build a playable board or position](https://johnmorrisdotca.github.io/sugoroku/builder.html) and copy its embed code. The board adds `size` (small/medium/large), pixel `width`, spoken `label` and host `options`. Attributes reflect to properties; `game`, `match` and all board methods remain. `beaver` assignment changes the rule while `beaver()` retains its action.
 

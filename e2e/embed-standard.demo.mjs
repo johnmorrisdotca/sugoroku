@@ -25,7 +25,7 @@ test("the shared builder covers playable and static options and writes every hos
   await expect(panel.locator('[part="size"]')).toBeHidden();
   await expect(panel.locator('[part="copy"]')).toHaveText("コードをコピー");
   await expect(panel.locator('[slot="actions"]')).toHaveText(["この盤へのリンクをコピー", "最初からやり直す"]);
-  await expect(panel.locator('[part="note"]')).toHaveText("コードには、ゲームの種類、サイズ、初期値と違う設定が入ります。");
+  await expect(panel.locator('[part="note"]')).toHaveText("コードには、ゲーム、表示の大きさと、初期値と異なる設定が入ります。");
   await expect(panel.locator('[part="credits"]')).toContainText("MIT ライセンス");
   await expect(panel.locator('[part="docs"]')).toHaveAttribute("href", "docs/ja/index.html");
   await expect(page.locator("#bld-makers button")).toHaveCount(2);
