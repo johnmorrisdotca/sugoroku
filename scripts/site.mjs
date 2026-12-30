@@ -163,7 +163,6 @@ writeFileSync(
     .replace(/<!-- family:([A-Za-z]+) -->/g, (_match, key) => builderParts[key]),
 );
 cpSync("demo/embed", "site/embed", { recursive: true });
-for (const file of ["builder.js", "builder.css"]) cpSync(`demo/${file}`, `site/${file}`);
 // The two pages made to sit in another site's iframe: each has the credit line in its small form.
 const embedCredits = pageCreditsHtml(
   { en: ["A board from the Sugoroku package (MIT)."], ja: ["Sugoroku パッケージ（MIT）の盤です。"] },
@@ -179,6 +178,11 @@ const bundle = (options) => build({ bundle: true, format: "esm", minify: true, l
 await bundle({
   stdin: { contents: 'import "@johnmorrisdotca/kazoku-ui/page-frame/define";\n', resolveDir: process.cwd() },
   outfile: "site/page-frame.js",
+});
+await bundle({
+  entryPoints: ["demo/builder.js"],
+  outfile: "site/builder.js",
+  external: ["./dist/*", "./family-embed-builder.js"],
 });
 // The demo's "Put it in your page": kazoku-ui's embed panel, filled with this package's choices and code.
 await bundle({ entryPoints: ["demo/embed-panel.js"], outfile: "site/embed-panel.js", external: ["./dist/*"] });

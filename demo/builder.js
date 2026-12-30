@@ -1,3 +1,4 @@
+import "@johnmorrisdotca/kazoku-ui/embed-panel/define";
 import { SUGOROKU_BOARD_NAMES, SUGOROKU_CHECKER_SET_NAMES } from "./dist/colours.js";
 import {
   readEmbedPosition,
@@ -26,6 +27,8 @@ const words = {
     makerPosition: "A board position",
     makerPositionSays: "A GNU position ID or a JSON position, drawn for an article.",
     copyLink: "Copy a link to this board",
+    onlyDifferent: "The code includes the game, the size and settings that differ from the defaults.",
+    credit: "Sugoroku is open source under the MIT licence.",
     badSettings: "These rules or position cannot be played or drawn. Check the selected options.",
   },
   ja: {
@@ -42,6 +45,8 @@ const words = {
     makerPosition: "局面",
     makerPositionSays: "GNUの局面ID、またはJSONの局面を記事用に描きます。",
     copyLink: "この盤へのリンクをコピー",
+    onlyDifferent: "コードには、ゲーム、表示の大きさと、初期値と異なる設定が入ります。",
+    credit: "Sugoroku は MIT ライセンスのオープンソースです。",
     badSettings: "このルールや局面では遊べないか、表示できません。選んだ設定を確認してください。",
   },
 };
@@ -113,8 +118,14 @@ const options = [
   row(
     "seed",
     "text",
-    ["Seed", "An optional number or text for the dice stream."],
-    ["シード", "サイコロの出目を決める数値またはテキストです。指定は任意です。"],
+    [
+      "Seed",
+      "Optional dice seed. Open and iframe links take up to 100 letters, digits, spaces, underscores, dots or hyphens.",
+    ],
+    [
+      "シード",
+      "出目を決めます。指定は任意です。埋め込みページを開くときやiframeを使うときは、文字、数字、空白、アンダースコア、ピリオド、ハイフンを100文字まで使えます。",
+    ],
     { names: { board: "seed", mount: "seed" } },
   ),
   row(
@@ -326,6 +337,9 @@ for (const name of ["board", "position"])
     width: 640,
     height: (settings) => heights[key(name, settings)] ?? 1600,
   };
+const panel = document.getElementById("bld-embed");
+const copy = panel.shadowRoot.querySelector('[part="copy"]');
+const open = panel.shadowRoot.querySelector('[part="open"]');
 const builder = familyEmbedBuilder({
   id: "sugoroku",
   packageName: "@johnmorrisdotca/sugoroku",
@@ -333,6 +347,7 @@ const builder = familyEmbedBuilder({
   site: "https://johnmorrisdotca.github.io/sugoroku/",
   title: "Sugoroku · backgammon board",
   titleJa: "双六の盤の埋め込み",
+  credits: ({ lang }) => words[lang].credit,
   options,
   leftOut,
   groups: {
@@ -340,10 +355,18 @@ const builder = familyEmbedBuilder({
     look: { en: "Presentation", ja: "表示の設定" },
   },
   makers,
-  code: ({ maker, format, settings }) => {
-    if (problem(maker, settings)) return null;
-    if ((format === "iframe" || format === "url") && settings.lang === undefined)
-      return builder.codeFor(maker, format, options, { ...settings, lang: page.lang });
+  code: ({ maker, format, settings, embedAddress }) => {
+    const frame = format === "iframe" || format === "url";
+    const seed = settings.seed ?? "";
+    const badSeed = maker === "board" && seed !== "" && !/^[\p{L}\p{N} _.-]{1,100}$/u.test(seed);
+    copy.disabled = problem(maker, settings) || (frame && badSeed);
+    if (copy.disabled || badSeed) {
+      panel.openHref = "";
+      return copy.disabled ? null : undefined;
+    }
+    const frameSettings = settings.lang === undefined ? { ...settings, lang: page.lang } : settings;
+    panel.openHref = embedAddress(options, frameSettings, maker);
+    if (frame && frameSettings !== settings) return builder.codeFor(maker, format, options, frameSettings);
     return undefined;
   },
 });
@@ -400,8 +423,19 @@ mounted = builder.mount({
   },
 });
 
+// A click can finish a pending edit after the browser has already pressed Copy or Open.
+panel.addEventListener(
+  "click",
+  (event) => {
+    if (copy.disabled && event.composedPath().includes(copy)) event.stopPropagation();
+    if (open.hidden && event.composedPath().includes(open)) event.preventDefault();
+  },
+  true,
+);
+
 function docsLink() {
-  for (const link of document.querySelectorAll('header [data-say="pageDocs"]'))
-    link.setAttribute("href", page.lang === "ja" ? "docs/ja/index.html" : "docs/index.html");
+  const href = page.lang === "ja" ? "docs/ja/index.html" : "docs/index.html";
+  panel.docsHref = href;
+  for (const link of document.querySelectorAll('header [data-say="pageDocs"]')) link.setAttribute("href", href);
 }
 docsLink();

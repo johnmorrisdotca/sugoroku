@@ -61,7 +61,10 @@
 .family-bld-code {
   margin-top: 24px;
 }
-.family-bld-code pre {
+#bld-embed:not([open-href])::part(open) {
+  display: none;
+}
+.family-bld-code ::part(code) {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
@@ -71,11 +74,8 @@
   }
 }
 
-.family-bld-code .fam-tabs {
+.family-bld-code ::part(tabs) {
   flex-wrap: wrap;
-}
-.family-bld-code .fam-tabs button {
-  min-width: 90px;
 }
 
 .family-bld-stage :is(sugoroku-board, sugoroku-position) {
