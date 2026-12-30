@@ -6,6 +6,8 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-29
+
 - The embed builder puts Copy code, Copy a link to this board and Start again together under the nine tabs. You can open the embed or read the docs there too. / 埋め込みビルダーでは、9つのタブの下に「コードをコピー」「この盤へのリンクをコピー」「最初からやり直す」をまとめました。そこから埋め込みページやドキュメントも開けます。
 - Both embed pages now use French when you choose it. If the frame cannot use a dice seed, the builder hides Open and disables copying on the two iframe tabs. / フランス語を選ぶと、盤と局面の埋め込みページもフランス語になります。iframeで使えないシードを入力すると、「埋め込みページを開く」を隠し、iframeの2つのタブでコピーを止めます。
 
